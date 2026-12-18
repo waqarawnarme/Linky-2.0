@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/learn/layout,_N_T_/learn/(learnPosts)/layout,_N_T_/learn/(learnPosts)/how-to-add-link-in-bio-to-instagram/layout,_N_T_/learn/(learnPosts)/how-to-add-link-in-bio-to-instagram/page,_N_T_/learn/how-to-add-link-in-bio-to-instagram"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/ca2299615fb076a4fc375d0ba841aedb75098f0374351b9b5b22158003a116b4/$/learn/how-to-add-link-in-bio-to-instagram",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/learn/(learnPosts)/how-to-add-link-in-bio-to-instagram/page"
+    },
+    "isFallback": false
   }
 }

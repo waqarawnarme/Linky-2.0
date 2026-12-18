@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/auth/layout,_N_T_/auth/verify/layout,_N_T_/auth/verify/page,_N_T_/auth/verify"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/670580ecd0617dc7989dd9aa90726a34b2c3ab5d2af68d331c077462f0d3cb9a/$/auth/verify",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/auth/verify/page"
+    },
+    "isFallback": false
   }
 }

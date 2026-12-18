@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/learn/layout,_N_T_/learn/(learnPosts)/layout,_N_T_/learn/(learnPosts)/what-is-linky/layout,_N_T_/learn/(learnPosts)/what-is-linky/page,_N_T_/learn/what-is-linky"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/f9d89e5295fe5fa2d5f4cf8a6a6badb2867c527a46a590f1182488a68585d9e6/$/learn/what-is-linky",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/learn/(learnPosts)/what-is-linky/page"
+    },
+    "isFallback": false
   }
 }

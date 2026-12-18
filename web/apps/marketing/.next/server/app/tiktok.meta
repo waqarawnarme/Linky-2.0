@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/tiktok/layout,_N_T_/tiktok/page,_N_T_/tiktok"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d43a0350c5f72b799aba08209e1c701d911d55451c0993230abf7385dfc11d93/$/tiktok",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/tiktok/page"
+    },
+    "isFallback": false
   }
 }

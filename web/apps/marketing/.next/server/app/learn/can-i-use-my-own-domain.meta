@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/learn/layout,_N_T_/learn/(learnPosts)/layout,_N_T_/learn/(learnPosts)/can-i-use-my-own-domain/layout,_N_T_/learn/(learnPosts)/can-i-use-my-own-domain/page,_N_T_/learn/can-i-use-my-own-domain"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/23b7c4a42f58b3ad7325230b0f6b6595e38d5cd7aed5adcc73a6eee0fc38c649/$/learn/can-i-use-my-own-domain",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/learn/(learnPosts)/can-i-use-my-own-domain/page"
+    },
+    "isFallback": false
   }
 }

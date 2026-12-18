@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/learn/layout,_N_T_/learn/(learnPosts)/layout,_N_T_/learn/(learnPosts)/what-is-a-link-in-bio/layout,_N_T_/learn/(learnPosts)/what-is-a-link-in-bio/page,_N_T_/learn/what-is-a-link-in-bio"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/083c63434dfad6364d3c5d451566d69e80df951baa653659f0576e9f87e9175f/$/learn/what-is-a-link-in-bio",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/learn/(learnPosts)/what-is-a-link-in-bio/page"
+    },
+    "isFallback": false
   }
 }

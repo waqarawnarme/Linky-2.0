@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/learn/layout,_N_T_/learn/(learnPosts)/layout,_N_T_/learn/(learnPosts)/what-to-say-instead-of-link-in-bio/layout,_N_T_/learn/(learnPosts)/what-to-say-instead-of-link-in-bio/page,_N_T_/learn/what-to-say-instead-of-link-in-bio"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/b04de48145a3f43501d31165b55b01b4ccb54fd7bae357092ea97f37d78502d7/$/learn/what-to-say-instead-of-link-in-bio",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/learn/(learnPosts)/what-to-say-instead-of-link-in-bio/page"
+    },
+    "isFallback": false
   }
 }

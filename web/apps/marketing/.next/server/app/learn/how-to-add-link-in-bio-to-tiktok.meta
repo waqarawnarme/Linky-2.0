@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/learn/layout,_N_T_/learn/(learnPosts)/layout,_N_T_/learn/(learnPosts)/how-to-add-link-in-bio-to-tiktok/layout,_N_T_/learn/(learnPosts)/how-to-add-link-in-bio-to-tiktok/page,_N_T_/learn/how-to-add-link-in-bio-to-tiktok"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/fef887a36a9bada4174eb3a06b0e0b0beb19d0f62ac9d955b0fc613496601a95/$/learn/how-to-add-link-in-bio-to-tiktok",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/learn/(learnPosts)/how-to-add-link-in-bio-to-tiktok/page"
+    },
+    "isFallback": false
   }
 }

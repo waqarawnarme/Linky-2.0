@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/learn/layout,_N_T_/learn/(learnPosts)/layout,_N_T_/learn/(learnPosts)/how-to-put-venmo-link-in-bio/layout,_N_T_/learn/(learnPosts)/how-to-put-venmo-link-in-bio/page,_N_T_/learn/how-to-put-venmo-link-in-bio"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/ee1a4a3dd456c074dffadf3e7f24a010db26ab2774e8bce75d02cb13b0ec142a/$/learn/how-to-put-venmo-link-in-bio",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/learn/(learnPosts)/how-to-put-venmo-link-in-bio/page"
+    },
+    "isFallback": false
   }
 }

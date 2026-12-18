@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/learn/layout,_N_T_/learn/(learnPosts)/layout,_N_T_/learn/(learnPosts)/how-to-change-link-in-bio-on-instagram/layout,_N_T_/learn/(learnPosts)/how-to-change-link-in-bio-on-instagram/page,_N_T_/learn/how-to-change-link-in-bio-on-instagram"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/36b4ec4fbe3c2852d6a10b1fdfb3f9374132603de17a92a08579ec5fef7c9780/$/learn/how-to-change-link-in-bio-on-instagram",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/learn/(learnPosts)/how-to-change-link-in-bio-on-instagram/page"
+    },
+    "isFallback": false
   }
 }

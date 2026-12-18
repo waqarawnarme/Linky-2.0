@@ -1,12 +1,12 @@
 {
   "/api/pages/[pageSlug]/opengraph-image/route": "/api/pages/[pageSlug]/opengraph-image",
-  "/api/user/location/route": "/api/user/location",
   "/_not-found/page": "/_not-found",
+  "/api/user/location/route": "/api/user/location",
   "/edit/route": "/edit",
-  "/robots.txt/route": "/robots.txt",
   "/favicon.ico/route": "/favicon.ico",
-  "/api/test-user-private-login/page": "/api/test-user-private-login",
+  "/robots.txt/route": "/robots.txt",
   "/new/page": "/new",
+  "/api/test-user-private-login/page": "/api/test-user-private-login",
   "/invite/[inviteId]/page": "/invite/[inviteId]",
   "/[domain]/[slug]/page": "/[domain]/[slug]",
   "/[domain]/[slug]/opengraph-image/route": "/[domain]/[slug]/opengraph-image"

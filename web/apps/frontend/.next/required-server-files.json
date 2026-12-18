@@ -175,7 +175,6 @@
       "imgOptTimeoutInSeconds": 7,
       "imgOptMaxInputPixels": 268402689,
       "imgOptSequentialRead": null,
-      "imgOptSkipMetadata": null,
       "isrFlushToDisk": true,
       "workerThreads": false,
       "optimizeCss": false,
@@ -303,6 +302,10 @@
       "@trylinky/ui",
       "@trylinky/common"
     ],
+    "serverExternalPackages": [
+      "better-sqlite3",
+      "@prisma/adapter-better-sqlite3"
+    ],
     "turbopack": {
       "root": "/home/claude/linky-2.0/"
     },
@@ -354,6 +357,6 @@
     ".next/server/edge-instrumentation.js"
   ],
   "ignore": [
-    "../../node_modules/.pnpm/next@15.5.15_@babel+core@7.28.5_@opentelemetry+api@1.9.0_react-dom@19.0.0_react@19.0.0__react@19.0.0_sass@1.94.2/node_modules/next/dist/compiled/@ampproject/toolbox-optimizer/**/*"
+    "../../node_modules/.pnpm/next@15.5.31_@babel+core@7.28.5_@opentelemetry+api@1.9.0_@types+node@22.8.7_react-dom@19.0.0__wmqudqk6623gp2qvcrdhdw252a/node_modules/next/dist/compiled/@ampproject/toolbox-optimizer/**/*"
   ]
 }

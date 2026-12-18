@@ -11,7 +11,29 @@ const http = require('http');
 const net = require('net');
 const path = require('path');
 const { fork } = require('child_process');
-const { migrate } = require('./migrate');
+const fs = require('fs');
+const os = require('os');
+
+// Data lives outside the deployed folder, so redeploys never touch it:
+// linky.db (SQLite), backups/, uploads/ and an optional secrets.env with
+// KEY=value lines (AUTH_SECRET, ENCRYPTION_KEY, INTERNAL_API_KEY, ...).
+// Variables set on the host win over the file.
+const DATA_DIR = process.env.LINKY_DATA_DIR || path.join(os.homedir(), 'linky-data');
+function loadServerEnv() {
+  const file = process.env.LINKY_SECRETS_FILE || path.join(DATA_DIR, 'secrets.env');
+  if (fs.existsSync(file)) {
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+      if (!m || process.env[m[1]] !== undefined) continue;
+      process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+    }
+  }
+  process.env.DATABASE_URL ||= `file:${path.join(DATA_DIR, 'linky.db')}`;
+  process.env.UPLOADS_DIR ||= path.join(DATA_DIR, 'uploads');
+}
+loadServerEnv();
+
+const { migrate, backup } = require('./migrate');
 
 const PUBLIC_PORT = Number(process.env.PORT || 3000);
 const HOST = '127.0.0.1';
@@ -86,10 +108,18 @@ function proxy(req, res, port, targetPath, { isNext = false } = {}) {
 
 async function main() {
   try {
-    await migrate();
+    await backup();
+  } catch (err) {
+    console.error('[start] database backup failed:', err.message);
+  }
+  try {
+    migrate();
   } catch (err) {
     console.error('[start] database migration failed:', err.message);
   }
+  setInterval(() => {
+    backup().catch((err) => console.error('[backup] failed:', err.message));
+  }, 24 * 60 * 60 * 1000).unref();
 
   const [apiPort, webPort, marketingPort] = await Promise.all([
     freePort(),
@@ -108,7 +138,12 @@ async function main() {
     'editor',
     path.join(__dirname, 'web/apps/frontend/server.js'),
     path.join(__dirname, 'web/apps/frontend'),
-    { ...shared, PORT: String(webPort), HOSTNAME: HOST }
+    {
+      ...shared,
+      PORT: String(webPort),
+      HOSTNAME: HOST,
+      FRONTEND_INTERNAL_URL: `http://${HOST}:${webPort}`,
+    }
   );
   startChild(
     'marketing',

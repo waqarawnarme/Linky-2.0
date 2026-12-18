@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/auth/layout,_N_T_/auth/error/layout,_N_T_/auth/error/page,_N_T_/auth/error"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/aac942f5640422ce96662234d18c83af667db723eb4e2f9276f34500c275ab87/$/auth/error",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/auth/error/page"
+    },
+    "isFallback": false
   }
 }

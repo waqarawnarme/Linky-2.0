@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/edit/layout,_N_T_/edit/page,_N_T_/edit"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/8f66f01a812ef28a1a70ce8d8c8972991b42d384b70cd1e22fb560743abdafec/$/edit",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/edit/page"
+    },
+    "isFallback": false
   }
 }
