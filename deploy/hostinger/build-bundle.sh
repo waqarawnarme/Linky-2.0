@@ -33,6 +33,6 @@ cp apps/api/dist/index.js "$OUT/api/index.js"
 echo '{"type":"module"}' > "$OUT/api/package.json"
 cp -R packages/prisma/prisma/migrations/. "$OUT/migrations/"
 rm -f "$OUT/migrations/migration_lock.toml"
-cp deploy/hostinger/start.js deploy/hostinger/migrate.js deploy/hostinger/package.json "$OUT/"
+cp deploy/hostinger/start.js deploy/hostinger/child-guard.js deploy/hostinger/migrate.js deploy/hostinger/package.json "$OUT/"
 (cd "$OUT" && npm install --package-lock-only --no-audit --no-fund)
 echo "Bundle ready in $OUT"
