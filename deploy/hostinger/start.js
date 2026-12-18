@@ -29,6 +29,8 @@ process.env.LSNODE_KEEP_CHILDREN ||= '1';
 const hostListen = http.Server.prototype.listen;
 const realListen = http.Server.prototype.realListen;
 if (realListen) http.Server.prototype.listen = realListen;
+// Internal servers talk over Unix sockets (see local-sockets.js).
+require('./local-sockets');
 
 // Data lives outside the deployed folder, so redeploys never touch it:
 // linky.db (SQLite), backups/, uploads/ and an optional secrets.env with
@@ -83,6 +85,8 @@ function startChild(name, script, cwd, env, port) {
         '--v8-pool-size=1',
         '--require',
         path.join(__dirname, 'child-guard.js'),
+        '--require',
+        path.join(__dirname, 'local-sockets.js'),
       ],
       stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
     });
@@ -189,6 +193,8 @@ function forward(req, res, port, targetPath, opts = {}, attempt = 0) {
   const { isNext = false } = opts;
   const headers = { ...req.headers };
   headers['x-forwarded-host'] = headers['x-forwarded-host'] || req.headers.host;
+  headers['x-forwarded-for'] =
+    headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
   if (isNext) {
     // Next builds internal rewrite URLs from this header; it talks plain http
     // to itself, so an https value makes it fail to reach its own pages.
@@ -247,6 +253,28 @@ async function main() {
     freePort(),
     freePort(),
   ]);
+  // Each running copy gets its own socket files, named by process id.
+  const socketDir = path.join(DATA_DIR, 'run');
+  fs.mkdirSync(socketDir, { recursive: true });
+  for (const f of fs.readdirSync(socketDir)) {
+    const pid = Number(f.split('-')[0]);
+    let alive = false;
+    try {
+      process.kill(pid, 0);
+      alive = true;
+    } catch {}
+    if (!alive) fs.rmSync(path.join(socketDir, f), { force: true });
+  }
+  const sockets = {
+    [apiPort]: path.join(socketDir, `${process.pid}-api.sock`),
+    [webPort]: path.join(socketDir, `${process.pid}-editor.sock`),
+    [marketingPort]: path.join(socketDir, `${process.pid}-marketing.sock`),
+  };
+  process.env.LINKY_SOCKETS = JSON.stringify(sockets);
+  process.on('exit', () => {
+    for (const f of Object.values(sockets)) fs.rmSync(f, { force: true });
+  });
+
   const apiInternal = `http://${HOST}:${apiPort}`;
   process.env.NODE_ENV = 'production';
   process.env.API_INTERNAL_URL = apiInternal;
