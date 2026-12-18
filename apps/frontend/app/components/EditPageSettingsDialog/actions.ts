@@ -6,6 +6,11 @@ import { designPageSettingsSchema, generalPageSettingsSchema } from './shared';
 import { getSession } from '@/app/lib/auth';
 import prisma from '@/lib/prisma';
 import { isForbiddenSlug, isReservedSlug } from '@/lib/slugs';
+import {
+  type TrackingIdField,
+  normalizeTrackingId,
+  trackingIdLabels,
+} from '@trylinky/common/tracking';
 import { headers } from 'next/headers';
 
 export const fetchPageSettings = async (slug: string) => {
@@ -33,6 +38,10 @@ export const fetchPageSettings = async (slug: string) => {
       metaDescription: true,
       backgroundImage: true,
       themeId: true,
+      googleAnalyticsId: true,
+      metaPixelId: true,
+      tiktokPixelId: true,
+      contentWarning: true,
     },
   });
 
@@ -107,7 +116,41 @@ export const updateGeneralPageSettings = async (
     };
   }
 
-  const { metaTitle, pageSlug, published } = validatedFields.data;
+  const {
+    metaTitle,
+    pageSlug,
+    published,
+    metaDescription,
+    googleAnalyticsId,
+    metaPixelId,
+    tiktokPixelId,
+    contentWarning,
+  } = validatedFields.data;
+
+  // An empty value clears a tracking ID; anything else must match the
+  // vendor's format, because it is placed inside a script on the public page.
+  const trackingIds: Partial<Record<TrackingIdField, string | null>> = {};
+  const sentTrackingIds: Record<TrackingIdField, string | undefined> = {
+    googleAnalyticsId,
+    metaPixelId,
+    tiktokPixelId,
+  };
+  for (const [field, value] of Object.entries(sentTrackingIds) as [
+    TrackingIdField,
+    string | undefined,
+  ][]) {
+    if (value === undefined) continue;
+    const normalized = normalizeTrackingId(field, value);
+    if (normalized === undefined) {
+      return {
+        error: {
+          message: `That doesn't look like a valid ${trackingIdLabels[field]}`,
+          field,
+        },
+      };
+    }
+    trackingIds[field] = normalized;
+  }
 
   if (!pageSlug || !metaTitle) {
     return {
@@ -192,6 +235,11 @@ export const updateGeneralPageSettings = async (
       metaTitle,
       slug: pageSlug,
       publishedAt: published ? new Date() : null,
+      ...(metaDescription !== undefined
+        ? { metaDescription: metaDescription.trim() || null }
+        : {}),
+      ...trackingIds,
+      ...(contentWarning !== undefined ? { contentWarning } : {}),
     },
     select: {
       id: true,

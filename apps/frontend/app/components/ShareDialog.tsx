@@ -13,8 +13,40 @@ import {
   TabsTrigger,
   toast,
 } from '@trylinky/ui';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import QRCode from 'react-qr-code';
+
+function triggerDownload(href: string, filename: string) {
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+/** Serializes the rendered QR code with a white border so it scans when printed. */
+function getQrSvgMarkup(svg: SVGSVGElement, size: number) {
+  const clone = svg.cloneNode(true) as SVGSVGElement;
+  const padding = Math.round(size * 0.08);
+  const inner = size - padding * 2;
+  clone.setAttribute('width', String(inner));
+  clone.setAttribute('height', String(inner));
+  clone.setAttribute('x', String(padding));
+  clone.setAttribute('y', String(padding));
+  const markup = new XMLSerializer().serializeToString(clone);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="100%" height="100%" fill="#ffffff"/>${markup}</svg>`;
+}
+
+function qrFilename(url: string, extension: string) {
+  try {
+    const { hostname, pathname } = new URL(url);
+    const name = `${hostname}${pathname}`.replace(/[^a-z0-9]+/gi, '-');
+    return `${name.replace(/^-|-$/g, '') || 'page'}-qr.${extension}`;
+  } catch {
+    return `page-qr.${extension}`;
+  }
+}
 
 interface ShareDialogProps {
   open: boolean;
@@ -24,8 +56,43 @@ interface ShareDialogProps {
 export function ShareDialog({ open, onOpenChange }: ShareDialogProps) {
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState('social');
+  const qrRef = useRef<HTMLDivElement>(null);
 
   const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
+
+  const downloadQr = (format: 'svg' | 'png') => {
+    const svg = qrRef.current?.querySelector('svg');
+    if (!svg) return;
+    const size = 1024;
+    const markup = getQrSvgMarkup(svg, size);
+    const svgUrl = URL.createObjectURL(
+      new Blob([markup], { type: 'image/svg+xml;charset=utf-8' })
+    );
+
+    if (format === 'svg') {
+      triggerDownload(svgUrl, qrFilename(currentUrl, 'svg'));
+      setTimeout(() => URL.revokeObjectURL(svgUrl), 1000);
+      return;
+    }
+
+    const image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      canvas.getContext('2d')?.drawImage(image, 0, 0, size, size);
+      URL.revokeObjectURL(svgUrl);
+      triggerDownload(
+        canvas.toDataURL('image/png'),
+        qrFilename(currentUrl, 'png')
+      );
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(svgUrl);
+      toast({ title: 'Sorry, the QR code could not be saved' });
+    };
+    image.src = svgUrl;
+  };
 
   const handleCopyToClipboard = async () => {
     try {
@@ -146,12 +213,30 @@ export function ShareDialog({ open, onOpenChange }: ShareDialogProps) {
             value="qrcode"
             className="mt-4 flex flex-col items-center justify-center"
           >
-            <div className="bg-white p-4 rounded-md">
+            <div className="bg-white p-4 rounded-md" ref={qrRef}>
               <QRCode value={currentUrl} size={200} />
             </div>
             <p className="text-sm text-muted-foreground mt-4 text-center">
               Scan this QR code to open this page on another device
             </p>
+            <div className="mt-4 flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => downloadQr('png')}
+              >
+                Download PNG
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => downloadQr('svg')}
+              >
+                Download SVG
+              </Button>
+            </div>
           </TabsContent>
         </Tabs>
       </DialogContent>

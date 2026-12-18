@@ -172,6 +172,10 @@ model Page {
   isFeatured           Boolean               @default(false)
   organization         Organization?         @relation(fields: [organizationId], references: [id])
   organizationId       String?
+  googleAnalyticsId    String?
+  metaPixelId          String?
+  tiktokPixelId        String?
+  contentWarning       Boolean               @default(false)
 
   @@index([organizationId])
   @@index([themeId])

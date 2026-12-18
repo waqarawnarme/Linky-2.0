@@ -1,4 +1,14 @@
+import {
+  ContactCardBlockSchema,
+  contactCardBlockDefaults,
+} from './contact-card/config';
 import { ContentSchema, contentBlockDefaults } from './content/config';
+import {
+  CountdownBlockSchema,
+  countdownBlockDefaults,
+} from './countdown/config';
+import { EmbedBlockSchema, embedBlockDefaults } from './embed/config';
+import { FaqBlockSchema, faqBlockDefaults } from './faq/config';
 import {
   GithubCommitsThisMonthSchema,
   githubCommitsThisMonthBlockDefaults,
@@ -23,6 +33,7 @@ import { StackSchema, stackBlockDefaults } from './stack/config';
 import { threadsFollowerCountBlockDefaults } from './threads-follower-count/config';
 import { tiktokFollowerCountBlockDefaults } from './tiktok-follower-count/config';
 import { tiktokLatestPostBlockDefaults } from './tiktok-latest-post/config';
+import { TipJarBlockSchema, tipJarBlockDefaults } from './tip-jar/config';
 import { Blocks } from './types';
 import {
   WaitlistEmailBlockSchema,
@@ -117,5 +128,25 @@ export const blocks: Record<
   reactions: {
     defaults: reactionBlockDefaults,
     schema: null,
+  },
+  embed: {
+    defaults: embedBlockDefaults,
+    schema: EmbedBlockSchema,
+  },
+  'tip-jar': {
+    defaults: tipJarBlockDefaults,
+    schema: TipJarBlockSchema,
+  },
+  countdown: {
+    defaults: countdownBlockDefaults,
+    schema: CountdownBlockSchema,
+  },
+  faq: {
+    defaults: faqBlockDefaults,
+    schema: FaqBlockSchema,
+  },
+  'contact-card': {
+    defaults: contactCardBlockDefaults,
+    schema: ContactCardBlockSchema,
   },
 };

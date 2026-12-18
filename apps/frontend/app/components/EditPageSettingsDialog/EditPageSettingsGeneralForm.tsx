@@ -32,7 +32,30 @@ export type FormValues = {
   pageSlug: string;
   metaTitle: string;
   published: boolean;
+  metaDescription: string;
+  googleAnalyticsId: string;
+  metaPixelId: string;
+  tiktokPixelId: string;
+  contentWarning: boolean;
 };
+
+const trackingFields: {
+  name: 'googleAnalyticsId' | 'metaPixelId' | 'tiktokPixelId';
+  label: string;
+  placeholder: string;
+}[] = [
+  {
+    name: 'googleAnalyticsId',
+    label: 'Google Analytics measurement ID',
+    placeholder: 'G-XXXXXXXXXX',
+  },
+  { name: 'metaPixelId', label: 'Meta Pixel ID', placeholder: '1234567890123456' },
+  {
+    name: 'tiktokPixelId',
+    label: 'TikTok Pixel ID',
+    placeholder: 'CXXXXXXXXXXXXXXXXXXX',
+  },
+];
 
 interface Props {
   initialValues: FormValues;
@@ -54,7 +77,12 @@ export function EditPageSettingsGeneral({ initialValues, pageId }: Props) {
 
     try {
       const response = await updateGeneralPageSettings(
-        values,
+        {
+          ...values,
+          googleAnalyticsId: values.googleAnalyticsId.trim(),
+          metaPixelId: values.metaPixelId.trim(),
+          tiktokPixelId: values.tiktokPixelId.trim(),
+        },
         params.slug as string
       );
 
@@ -125,11 +153,7 @@ export function EditPageSettingsGeneral({ initialValues, pageId }: Props) {
   return (
     <>
       <Formik
-        initialValues={{
-          pageSlug: initialValues.pageSlug,
-          metaTitle: initialValues.metaTitle,
-          published: initialValues.published,
-        }}
+        initialValues={initialValues}
         validate={withZodSchema(generalPageSettingsSchema)}
         onSubmit={onSubmit}
         enableReinitialize
@@ -139,7 +163,7 @@ export function EditPageSettingsGeneral({ initialValues, pageId }: Props) {
             <div className="border-b border-white/10 pb-12">
               <div>
                 <FormField
-                  withPrefix="lin.ky/"
+                  withPrefix={`${process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'lin.ky'}/`}
                   label="Handle"
                   name="pageSlug"
                   placeholder="your-page"
@@ -169,6 +193,19 @@ export function EditPageSettingsGeneral({ initialValues, pageId }: Props) {
               </div>
 
               <div className="mt-4">
+                <FormField
+                  label="Description"
+                  name="metaDescription"
+                  placeholder="Designer, writer and coffee fan"
+                  id="metaDescription"
+                  error={errors.metaDescription}
+                />
+                <p className="text-xs text-stone-500 mt-1">
+                  Shown by search engines and in link previews.
+                </p>
+              </div>
+
+              <div className="mt-4">
                 <Label htmlFor="published">Published</Label>
                 <div className="flex flex-col md:flex-row items-center mt-3">
                   <Switch
@@ -184,6 +221,50 @@ export function EditPageSettingsGeneral({ initialValues, pageId }: Props) {
                   </label>
                 </div>
               </div>
+
+              <div className="mt-4">
+                <Label htmlFor="contentWarning">Sensitive content warning</Label>
+                <div className="flex flex-col md:flex-row items-center mt-3">
+                  <Switch
+                    id="contentWarning"
+                    checked={values.contentWarning}
+                    onCheckedChange={(newVal) =>
+                      setFieldValue('contentWarning', newVal)
+                    }
+                  />
+                  <label className="text-sm mt-3 md:mt-0 md:ml-3 max-w-80">
+                    Visitors see a warning and choose to continue before your
+                    page is shown.
+                  </label>
+                </div>
+              </div>
+
+              <Collapsible className="mt-4 group">
+                <CollapsibleTrigger className="w-full py-2 px-3 bg-stone-100 rounded-lg">
+                  <div className="flex justify-between items-center w-full">
+                    <span className="font-semibold">Tracking</span>
+                    <ChevronDownIcon className="w-4 h-4 group-data-[state=open]:rotate-180" />
+                  </div>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="px-3 py-2 bg-stone-100 rounded-lg">
+                  <span className="text-sm mt-1 block">
+                    Add your own analytics and ad pixels. Leave a box empty to
+                    turn it off. Adding these may mean your page needs a cookie
+                    notice where you or your visitors live.
+                  </span>
+                  {trackingFields.map((trackingField) => (
+                    <div className="mt-3" key={trackingField.name}>
+                      <FormField
+                        label={trackingField.label}
+                        name={trackingField.name}
+                        placeholder={trackingField.placeholder}
+                        id={trackingField.name}
+                        error={errors[trackingField.name]}
+                      />
+                    </div>
+                  ))}
+                </CollapsibleContent>
+              </Collapsible>
 
               <Collapsible className="mt-4 group">
                 <CollapsibleTrigger className="w-full py-2 px-3 bg-stone-100 rounded-lg">

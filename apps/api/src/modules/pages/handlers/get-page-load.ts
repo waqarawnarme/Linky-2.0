@@ -15,6 +15,10 @@ export const getPageLoadSchema = {
       metaDescription: Type.String(),
       slug: Type.String(),
       customDomain: Type.String(),
+      googleAnalyticsId: Type.Union([Type.String(), Type.Null()]),
+      metaPixelId: Type.Union([Type.String(), Type.Null()]),
+      tiktokPixelId: Type.Union([Type.String(), Type.Null()]),
+      contentWarning: Type.Boolean(),
       blocks: Type.Array(
         Type.Object({
           id: Type.String(),
@@ -56,6 +60,10 @@ export async function getPageLoadHandler(
       slug: true,
       metaTitle: true,
       metaDescription: true,
+      googleAnalyticsId: true,
+      metaPixelId: true,
+      tiktokPixelId: true,
+      contentWarning: true,
       blocks: true,
     },
   });

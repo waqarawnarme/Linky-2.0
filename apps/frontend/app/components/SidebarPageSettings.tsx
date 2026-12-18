@@ -29,6 +29,11 @@ export function SidebarPageSettings() {
               metaTitle: pageSettings?.metaTitle ?? '',
               pageSlug: pageSettings?.slug ?? '',
               published: pageSettings?.publishedAt ? true : false,
+              metaDescription: pageSettings?.metaDescription ?? '',
+              googleAnalyticsId: pageSettings?.googleAnalyticsId ?? '',
+              metaPixelId: pageSettings?.metaPixelId ?? '',
+              tiktokPixelId: pageSettings?.tiktokPixelId ?? '',
+              contentWarning: pageSettings?.contentWarning ?? false,
             }}
             pageId={pageSettings?.id ?? ''}
           />
