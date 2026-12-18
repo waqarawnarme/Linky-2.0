@@ -1,7 +1,17 @@
 import { defaultThemeSeeds } from '../../../apps/frontend/lib/theme';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../src/generated/client';
+import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 
-const prisma = new PrismaClient();
+const dbUrl = new URL(process.env.DATABASE_URL as string);
+const prisma = new PrismaClient({
+  adapter: new PrismaMariaDb({
+    host: dbUrl.hostname,
+    port: Number(dbUrl.port || 3306),
+    user: decodeURIComponent(dbUrl.username),
+    password: decodeURIComponent(dbUrl.password),
+    database: dbUrl.pathname.slice(1),
+  }),
+});
 
 async function main() {
   const initialUser = await prisma.user.upsert({
@@ -10,8 +20,8 @@ async function main() {
     },
     update: {},
     create: {
-      name: 'Initial User',
-      email: 'hello@lin.ky',
+      name: 'System',
+      email: 'system@localhost.invalid',
       emailVerified: true,
       role: 'user',
     },

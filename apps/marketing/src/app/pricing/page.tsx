@@ -62,7 +62,7 @@ export default function PricingPage() {
             </blockquote>
             <div className="flex items-center gap-3 mt-4">
               <Image
-                src="https://cdn.glow.as/block-7c7149ca-6cc6-4975-be45-94af3eeb8c2f/f7b2b41b-eb7d-47c4-960a-5a21283a9aa4.webp"
+                src="/static/landing/landing-1.webp"
                 alt="de LVCɅ"
                 width={48}
                 height={48}

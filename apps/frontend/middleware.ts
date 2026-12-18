@@ -14,7 +14,7 @@ export const config: MiddlewareConfig = {
      * 6. _vercel
      * 7. assets
      */
-    '/((?!api/|_next/|i/|_static/|_vercel|edit|invite|new|new-api|assets|[\\w-]+\\.\\w+).*)',
+    '/((?!api/|_api/|_next/|i/|_static/|static/|_vercel|edit|invite|new|new-api|assets|[\\w-]+\\.\\w+).*)',
   ],
 };
 
@@ -24,16 +24,21 @@ export default async function middleware(req: NextRequest) {
   const url = req.nextUrl;
 
   // Get hostname and normalize for dev environment - using a regex for better performance
-  const hostname = req.headers
-    .get('host')!
-    .replace(new RegExp(`.dev.glow:3000$`), `.${rootDomain}`);
+  // Behind the deploy proxy the public host arrives in x-forwarded-host.
+  const rawHost =
+    req.headers.get('x-forwarded-host') || req.headers.get('host') || '';
+  const hostname = rawHost
+    .split(',')[0]
+    .trim()
+    .replace(/:\d+$/, '')
+    .replace(new RegExp(`.dev.glow$`), `.${rootDomain}`);
 
   // Create base URL once
   const baseUrl = new URL('', req.url);
 
   // Handle root domain
   if (hostname === rootDomain) {
-    return handleRootDomain(req, url.pathname, baseUrl);
+    return handleRootDomain(req, url.pathname, baseUrl, hostname);
   }
 
   // Handle unknown domains - reuse baseUrl
@@ -41,7 +46,12 @@ export default async function middleware(req: NextRequest) {
   return NextResponse.rewrite(baseUrl);
 }
 
-async function handleRootDomain(req: NextRequest, path: string, baseUrl: URL) {
+async function handleRootDomain(
+  req: NextRequest,
+  path: string,
+  baseUrl: URL,
+  hostname: string
+) {
   const searchParams = req.nextUrl.searchParams.toString();
 
   if (path === '/') {
@@ -49,7 +59,7 @@ async function handleRootDomain(req: NextRequest, path: string, baseUrl: URL) {
   }
 
   // Rewrite all other paths
-  baseUrl.pathname = `/${req.headers.get('host')}${path}`;
+  baseUrl.pathname = `/${hostname}${path}`;
   baseUrl.search = searchParams;
   return NextResponse.rewrite(baseUrl);
 }

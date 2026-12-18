@@ -13,7 +13,7 @@ export const linkBarBlockDefaults: LinkBarBlockConfig = {
   links: [
     {
       link: 'https://x.com/trylinky',
-      icon: { src: 'https://cdn.lin.ky/default-data/icons/twitter.svg' },
+      icon: { src: '/static/default-data/icons/twitter.svg' },
     },
   ],
 };

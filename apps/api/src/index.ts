@@ -9,7 +9,8 @@ import tiktokServiceRoutes from './modules/services/tiktok';
 import { authenticateDecorator } from '@/decorators/authenticate';
 import { trustedOrigins } from '@/lib/origins';
 import analyticsRoutes from '@/modules/analytics';
-import assetsRoutes from '@/modules/assets';
+import assetsRoutes, { uploadsRoutes } from '@/modules/assets';
+import linkPreviewRoutes from '@/modules/link-preview';
 import flagsRoutes from '@/modules/flags';
 import integrationsRoutes from '@/modules/integrations';
 import orchestratorsRoutes from '@/modules/orchestrators';
@@ -68,6 +69,8 @@ fastify.register(themesRoutes, { prefix: '/themes' });
 fastify.register(integrationsRoutes, { prefix: '/integrations' });
 fastify.register(reactionsRoutes, { prefix: '/reactions' });
 fastify.register(assetsRoutes, { prefix: '/assets' });
+fastify.register(uploadsRoutes, { prefix: '/uploads' });
+fastify.register(linkPreviewRoutes, { prefix: '/link-preview' });
 fastify.register(orchestratorsRoutes, { prefix: '/orchestrators' });
 fastify.register(analyticsRoutes, { prefix: '/analytics' });
 fastify.register(flagsRoutes, { prefix: '/flags' });
@@ -146,7 +149,7 @@ const start = async () => {
     void (await prisma
       .$connect()
       .then(async () => {
-        await fastify.listen({ port, host: '0.0.0.0' });
+        await fastify.listen({ port, host: process.env.HOST || '0.0.0.0' });
       })
       .then(() => {
         console.info(`App listening on ${port}`);

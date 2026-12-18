@@ -1,49 +1,25 @@
 import { assetContexts, AssetContexts } from '@/modules/assets/constants';
-import {
-  CompleteMultipartUploadCommandOutput,
-  S3,
-  type AbortMultipartUploadCommandOutput,
-} from '@aws-sdk/client-s3';
-import { Upload } from '@aws-sdk/lib-storage';
 import { MultipartFile } from '@fastify/multipart';
 import { randomUUID } from 'crypto';
+import { mkdir, writeFile } from 'fs/promises';
+import os from 'os';
+import path from 'path';
 import sharp from 'sharp';
-import { PassThrough } from 'stream';
 
-function isComplete(
-  output:
-    | CompleteMultipartUploadCommandOutput
-    | AbortMultipartUploadCommandOutput
-): output is CompleteMultipartUploadCommandOutput {
-  return (output as CompleteMultipartUploadCommandOutput).ETag !== undefined;
-}
+/**
+ * Uploaded images are stored on the server's own disk instead of S3.
+ * UPLOADS_DIR should sit outside the deployed app folder so redeploys keep
+ * the files. They are served by the API at /uploads/<key>.
+ */
+export const uploadsDir = path.resolve(
+  process.env.UPLOADS_DIR || path.join(os.homedir(), 'linky-uploads')
+);
 
-const s3 = new S3({
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID as string,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY as string,
-  },
-  region: process.env.AWS_REGION,
-});
-
-const uploadStream = (fileName: string, contentType: string) => {
-  const passThrough = new PassThrough();
-
-  const upload = new Upload({
-    client: s3,
-    params: {
-      Bucket: `${process.env.APP_ENV}.glow.user-uploads`,
-      Key: fileName,
-      ContentType: contentType,
-      Body: passThrough,
-    },
-  });
-
-  return {
-    writeStream: passThrough,
-    done: upload.done(),
-  };
-};
+const publicUploadsBaseUrl = () =>
+  (
+    process.env.UPLOADS_PUBLIC_URL ||
+    `${process.env.NEXT_PUBLIC_API_URL || process.env.API_BASE_URL || ''}/uploads`
+  ).replace(/\/$/, '');
 
 export async function uploadAsset({
   context,
@@ -58,68 +34,40 @@ export async function uploadAsset({
 }) {
   const assetConfig = assetContexts[context];
   const fileId = randomUUID();
-  const baseFileName = `${assetConfig.keyPrefix}-${referenceId}/${fileId}`;
-
-  // Create upload streams for webp and png
-  const { writeStream: webpStream, done: webpDone } = uploadStream(
-    `${baseFileName}.webp`,
-    'image/webp'
-  );
-  const { writeStream: pngStream, done: pngDone } = uploadStream(
-    `${baseFileName}.png`,
-    'image/png'
-  );
-
-  // Process file with sharp streams
-  const sharpWebp = sharp()
-    .resize(assetConfig.resize.width, assetConfig.resize.height)
-    .webp({ quality: assetConfig.quality });
-  const sharpPng = sharp()
-    .resize(assetConfig.resize.width, assetConfig.resize.height)
-    .png({ quality: assetConfig.quality });
+  const safeReference = String(referenceId).replace(/[^a-zA-Z0-9-]/g, '');
+  const folder = `${assetConfig.keyPrefix}-${safeReference}`;
 
   try {
-    // Handle File or MultipartFile input
+    let buffer: Buffer;
+
     if (file) {
-      const buffer = await file.arrayBuffer();
-      const fileBuffer = Buffer.from(buffer);
-
-      // Process and pipe the buffer through sharp to S3
-      sharpWebp.end(fileBuffer);
-      sharpPng.end(fileBuffer);
+      buffer = Buffer.from(await file.arrayBuffer());
     } else if (multipartFile) {
-      const buffer = await multipartFile.toBuffer();
-
-      // Process and pipe the buffer through sharp to S3
-      sharpWebp.end(buffer);
-      sharpPng.end(buffer);
+      buffer = await multipartFile.toBuffer();
     } else {
       throw new Error('No file provided');
     }
 
-    // Connect sharp output to S3 upload streams
-    sharpWebp.pipe(webpStream);
-    sharpPng.pipe(pngStream);
+    const resized = sharp(buffer).resize(
+      assetConfig.resize.width,
+      assetConfig.resize.height
+    );
 
-    // Wait for uploads to finish
-    const [webpUpload, pngUpload] = await Promise.all([webpDone, pngDone]);
+    const [webp, png] = await Promise.all([
+      resized.clone().webp({ quality: assetConfig.quality }).toBuffer(),
+      resized.clone().png({ quality: assetConfig.quality }).toBuffer(),
+    ]);
 
-    // Check if uploads are successful
-    if (isComplete(webpUpload) && isComplete(pngUpload)) {
-      const fileLocation =
-        process.env.APP_ENV === 'development'
-          ? `https://cdn.dev.lin.ky/${webpUpload.Key}`
-          : `https://cdn.lin.ky/${webpUpload.Key}`;
-
-      return {
-        data: {
-          url: fileLocation,
-        },
-      };
-    }
+    await mkdir(path.join(uploadsDir, folder), { recursive: true });
+    await Promise.all([
+      writeFile(path.join(uploadsDir, folder, `${fileId}.webp`), webp),
+      writeFile(path.join(uploadsDir, folder, `${fileId}.png`), png),
+    ]);
 
     return {
-      error: 'Failed to upload asset',
+      data: {
+        url: `${publicUploadsBaseUrl()}/${folder}/${fileId}.webp`,
+      },
     };
   } catch (error) {
     console.error('Error uploading asset:', error);

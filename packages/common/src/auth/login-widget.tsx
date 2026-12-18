@@ -29,12 +29,15 @@ export function LoginWidget({ trigger, isSignup }: Props) {
           </DialogTitle>
           <DialogDescription>
             {isSignup
-              ? 'Create your account using one of the options below'
-              : 'Login to your account below.'}
+              ? 'Create your account with your email and a password.'
+              : 'Sign in to your account below.'}
           </DialogDescription>
         </DialogHeader>
 
-        <LoginForm onComplete={() => setOpen(false)} />
+        <LoginForm
+          onComplete={() => setOpen(false)}
+          initialMode={isSignup ? 'signup' : 'signin'}
+        />
       </DialogContent>
     </Dialog>
   );

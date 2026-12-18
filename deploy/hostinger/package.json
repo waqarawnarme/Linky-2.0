@@ -1,0 +1,24 @@
+{
+  "name": "linky-selfhosted",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Prebuilt Linky bundle: API, editor and marketing site behind one port.",
+  "main": "start.js",
+  "scripts": {
+    "start": "node start.js",
+    "migrate": "node migrate.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mariadb": "3.4.5",
+    "sharp": "0.34.5",
+    "next": "15.5.15",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "@prisma/client": "7.0.1",
+    "@prisma/client-runtime-utils": "7.0.1",
+    "typescript": "5.6.3"
+  }
+}

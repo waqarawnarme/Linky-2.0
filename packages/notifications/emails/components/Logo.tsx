@@ -4,7 +4,7 @@ import React from 'react';
 export function Logo() {
   return (
     <Img
-      src="https://lin.ky/assets/logo.png"
+      src={`${process.env.APP_FRONTEND_URL || ""}/assets/logo.png`}
       width="42"
       height="42"
       alt="Linky"

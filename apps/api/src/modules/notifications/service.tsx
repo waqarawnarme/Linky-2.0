@@ -16,10 +16,10 @@ import React from 'react';
 export async function sendEmail({
   email,
   subject,
-  from = 'Linky <team@notifications.lin.ky>',
+  from = process.env.EMAIL_FROM || 'Linky <no-reply@example.com>',
   react,
   text,
-  replyTo = 'team@lin.ky',
+  replyTo = process.env.EMAIL_REPLY_TO || undefined,
   scheduledAt,
 }: {
   email: string;
@@ -110,8 +110,8 @@ export async function sendOrganizationInvitationEmail({
 
 export async function sendWelcomeEmail(email: string) {
   return await sendEmail({
-    from: 'Alex from Linky<alex@notifications.lin.ky>',
-    replyTo: 'alex@lin.ky',
+    from: process.env.EMAIL_FROM,
+    replyTo: process.env.EMAIL_REPLY_TO,
     email,
     subject: 'Welcome to Linky',
     react: <WelcomeEmail />,
@@ -119,11 +119,17 @@ export async function sendWelcomeEmail(email: string) {
 }
 
 export async function sendWelcomeFollowUpEmail(email: string) {
+  // The original follow-up is written as Linky's founder, so it only goes
+  // out when the operator opts in.
+  if (process.env.SEND_FOLLOW_UP_EMAIL !== 'true') {
+    return;
+  }
+
   const twentyThreeHoursFromNow = new Date(Date.now() + 23 * 60 * 60 * 1000);
 
   return await sendEmail({
-    from: 'Alex<alex@notifications.lin.ky>',
-    replyTo: 'alex@lin.ky',
+    from: process.env.EMAIL_FROM,
+    replyTo: process.env.EMAIL_REPLY_TO,
     email,
     subject: 'Re: Welcome to Linky',
     scheduledAt: twentyThreeHoursFromNow,

@@ -1,5 +1,6 @@
 import createMDX from '@next/mdx';
 import { NextConfig } from 'next';
+import path from 'path';
 import remarkGfm from 'remark-gfm';
 
 const withMDX = createMDX({
@@ -9,6 +10,14 @@ const withMDX = createMDX({
 });
 
 const nextConfig: NextConfig = {
+  // Marketing pages live under /i; the editor app (or deploy proxy) sends
+  // /, /sitemap.xml and /i/* here.
+  basePath: '/i',
+  experimental: {
+    manualClientBasePath: true,
+  },
+  output: 'standalone',
+  outputFileTracingRoot: path.join(__dirname, '../../'),
   // Skip ESLint/TS checks during build - flat-config parser bug + missing types
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
@@ -20,17 +29,8 @@ const nextConfig: NextConfig = {
     silenceDeprecations: ['legacy-js-api'],
   },
 
-  // Allow images from these CDNs
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'cdn.dev.lin.ky' },
-      { protocol: 'https', hostname: 'cdn.lin.ky' },
-      { protocol: 'https', hostname: 'cdn.dev.glow.as' },
-      { protocol: 'https', hostname: 'cdn.glow.as' },
-      { protocol: 'https', hostname: 'glow.as' },
-      { protocol: 'https', hostname: 'lin.ky' },
-      { protocol: 'https', hostname: 'eu-west-2.graphassets.com' },
-    ],
+    unoptimized: true,
   },
 };
 

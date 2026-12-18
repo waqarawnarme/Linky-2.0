@@ -8,16 +8,22 @@ type FeaturedPage = {
 };
 
 export async function getFeaturedPages(): Promise<FeaturedPage[]> {
-  const response = await apiServerFetch('/marketing/featured-pages', {
-    method: 'GET',
-    next: {
-      revalidate: 600, // Revalidate every 10 minutes
-    },
-  });
+  try {
+    const response = await apiServerFetch('/marketing/featured-pages', {
+      method: 'GET',
+      next: {
+        revalidate: 600, // Revalidate every 10 minutes
+      },
+    });
 
-  if (!response.ok) {
-    throw new Error('Failed to fetch featured pages');
+    if (!response.ok) {
+      return [];
+    }
+
+    return await response.json();
+  } catch (error) {
+    // The API may be unreachable (for example while building); show no pages.
+    console.error('Failed to fetch featured pages', error);
+    return [];
   }
-
-  return await response.json();
 }

@@ -7,7 +7,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
 }
 
 model Account {
@@ -19,8 +19,9 @@ model Account {
   refreshToken          String?   @db.Text
   accessTokenExpiresAt  DateTime?
   refreshTokenExpiresAt DateTime?
-  scope                 String?
+  scope                 String? @db.Text
   idToken               String?   @db.Text
+  password              String?   @db.Text
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
 
@@ -33,7 +34,7 @@ model Account {
 model Verification {
   id         String   @id @default(uuid())
   identifier String
-  value      String
+  value      String @db.Text
   expiresAt  DateTime
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
@@ -45,7 +46,7 @@ model Session {
   token                String   @unique
   expiresAt            DateTime
   ipAddress            String?
-  userAgent            String?
+  userAgent            String? @db.Text
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
   activeOrganizationId String?
@@ -61,12 +62,12 @@ model User {
   name                 String?
   email                String?               @unique
   emailVerified        Boolean               @default(false)
-  image                String?
+  image                String? @db.Text
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
   role                 String?
   banned               Boolean?
-  banReason            String?
+  banReason            String? @db.Text
   banExpires           Int?
   stripeCustomerId     String?
   metadata             Json?
@@ -85,8 +86,8 @@ model Organization {
   id           String        @id @default(uuid())
   name         String
   slug         String        @unique
-  logo         String?
-  metadata     String?
+  logo         String? @db.Text
+  metadata     String? @db.Text
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
   integrations Integration[]
@@ -159,11 +160,11 @@ model Page {
   config               Json
   mobileConfig         Json?
   blocks               Block[]
-  metaTitle            String?
-  metaDescription      String?
+  metaTitle            String? @db.Text
+  metaDescription      String? @db.Text
   themeId              String?
   theme                Theme?                @relation(fields: [themeId], references: [id])
-  backgroundImage      String?
+  backgroundImage      String? @db.Text
   customDomain         String?               @unique
   verifiedAt           DateTime?
   verificationRequests VerificationRequest[]
@@ -198,7 +199,7 @@ model Integration {
   updatedAt       DateTime      @updatedAt
   type            String
   displayName     String?
-  encryptedConfig String?
+  encryptedConfig String? @db.Text
   deletedAt       DateTime?
   blocks          Block[]
   organization    Organization? @relation(fields: [organizationId], references: [id])
@@ -226,7 +227,7 @@ model Theme {
   colorLabelSecondary Json?
   colorLabelTertiary  Json?
   font                String?
-  backgroundImage     String?
+  backgroundImage     String? @db.Text
   pages               Page[]
   organization        Organization? @relation(fields: [organizationId], references: [id])
   organizationId      String?
@@ -251,7 +252,7 @@ model VerificationRequest {
   status             VerificationRequestStatus @default(PENDING)
   requestedByUserId  String
   requestedBy        User                      @relation(fields: [requestedByUserId], references: [id])
-  rejectedReason     String?
+  rejectedReason     String? @db.Text
   verifiedAt         DateTime?
   rejectedAt         DateTime?
   requestedPageTitle String
@@ -288,4 +289,19 @@ model UserFlag {
   user User @relation(fields: [userId], references: [id])
 
   @@index([userId])
+}
+
+// Page reactions (likes). Replaces the DynamoDB table used by the hosted
+// Linky service. scope is "totals" or "entries#<ip>".
+model PageReaction {
+  id        String   @id @default(uuid())
+  pageId    String
+  scope     String
+  type      String
+  count     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([pageId, scope, type])
+  @@index([pageId])
 }

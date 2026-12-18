@@ -7,7 +7,7 @@ export const apiServerFetch = async (
 ) => {
   const headersList = await headers();
 
-  return fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
+  return fetch(`${process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL}${path}`, {
     ...requestOptions,
     headers: {
       ...requestOptions.headers,

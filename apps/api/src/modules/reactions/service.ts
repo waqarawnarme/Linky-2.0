@@ -1,29 +1,15 @@
 'use server';
 
-import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import {
-  BatchGetCommand,
-  DynamoDBDocumentClient,
-  UpdateCommand,
-} from '@aws-sdk/lib-dynamodb';
+import prisma from '@/lib/prisma';
 import { captureException } from '@sentry/node';
-
-const client = new DynamoDBClient({
-  region: process.env.AWS_REGION,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID as string,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY as string,
-  },
-});
-
-const dynamoDb = DynamoDBDocumentClient.from(client);
-
-const TABLE_NAME = process.env.REACTIONS_TABLE_NAME;
 
 const MAX_ALLOWED_REACTIONS_PER_IP = 16;
 
 // We only support one reaction type for now
 const REACTION_TYPE = 'love';
+
+const TOTALS = 'totals';
+const entryScope = (ipAddress: string) => `entries#${ipAddress}`;
 
 export async function getReactionsForPageId({
   pageId,
@@ -39,40 +25,24 @@ export async function getReactionsForPageId({
     [reactionType: string]: number;
   };
 }> {
-  const params = {
-    RequestItems: {
-      [TABLE_NAME as string]: {
-        Keys: [
-          { PK: pageId, SK: 'totals' },
-          { PK: pageId, SK: `entries#${ipAddress}` },
-        ],
-      },
-    },
-  };
-
   try {
-    const data = await dynamoDb.send(new BatchGetCommand(params));
+    const rows = await prisma.pageReaction.findMany({
+      where: {
+        pageId,
+        scope: { in: [TOTALS, entryScope(ipAddress)] },
+      },
+    });
 
-    const items = data?.Responses?.[TABLE_NAME as string];
+    const result: {
+      total: Record<string, number>;
+      current: Record<string, number>;
+    } = { total: {}, current: {} };
 
-    if (!items) {
-      return {
-        total: {},
-        current: {},
-      };
-    }
-
-    // Parse the results to separate totals and specific IP entry
-    const result = {
-      total: {},
-      current: {},
-    };
-
-    for (const item of items) {
-      if (item.SK === 'totals') {
-        result.total = item.reactionTotals;
-      } else if (item.SK === `entries#${ipAddress}`) {
-        result.current = item.reactions;
+    for (const row of rows) {
+      if (row.scope === TOTALS) {
+        result.total[row.type] = row.count;
+      } else {
+        result.current[row.type] = row.count;
       }
     }
 
@@ -96,68 +66,16 @@ export async function incrementReaction({
   increment: number;
   ipAddress: string;
 }) {
-  // Helper function to initialize and increment a reaction map with better error handling
-  async function updateReactionMap({
-    sk,
-    mapName,
-  }: {
-    sk: string;
-    mapName: string;
-  }) {
-    // Combined initialization and increment in a single atomic operation
-    const params = {
-      TableName: TABLE_NAME,
-      Key: {
-        PK: pageId,
-        SK: sk,
+  const bump = (scope: string) =>
+    prisma.pageReaction.upsert({
+      where: {
+        pageId_scope_type: { pageId, scope, type: REACTION_TYPE },
       },
-      UpdateExpression: `SET #map = if_not_exists(#map, :emptyMap), #map.#type = if_not_exists(#map.#type, :zero) + :increment`,
-      ExpressionAttributeNames: {
-        '#map': mapName,
-        '#type': REACTION_TYPE,
-      },
-      ExpressionAttributeValues: {
-        ':emptyMap': {},
-        ':zero': 0,
-        ':increment': increment,
-      },
-    };
+      create: { pageId, scope, type: REACTION_TYPE, count: increment },
+      update: { count: { increment } },
+    });
 
-    try {
-      await dynamoDb.send(new UpdateCommand(params));
-    } catch (error) {
-      console.error(`Error updating ${mapName} for ${sk}:`, error);
-      captureException(error);
-      throw error;
-    }
-  }
-
-  // Use Promise.allSettled to handle both operations with proper error handling
-  const results = await Promise.allSettled([
-    updateReactionMap({
-      sk: `entries#${ipAddress}`,
-      mapName: 'reactions',
-    }),
-    updateReactionMap({
-      sk: 'totals',
-      mapName: 'reactionTotals',
-    }),
-  ]);
-
-  // Check if any operations failed
-  const failures = results.filter(result => result.status === 'rejected');
-  
-  if (failures.length > 0) {
-    // Log the failures for monitoring but don't attempt complex rollbacks
-    // as they could make the situation worse in a distributed system
-    const failureDetails = failures.map((failure, index) => ({
-      operation: index === 0 ? 'individual entry' : 'totals',
-      error: failure.status === 'rejected' ? failure.reason : 'unknown'
-    }));
-    
-    captureException(new Error(`Reaction update failures: ${JSON.stringify(failureDetails)}`));
-    throw new Error(`Failed to update reactions: ${failures.length} operation(s) failed`);
-  }
+  await Promise.all([bump(entryScope(ipAddress)), bump(TOTALS)]);
 }
 
 export async function reactToResource(
@@ -170,32 +88,29 @@ export async function reactToResource(
     ipAddress,
   });
 
-  if (
-    currentReactionsForPage.current[REACTION_TYPE] >=
-    MAX_ALLOWED_REACTIONS_PER_IP
-  ) {
+  const currentTotal = currentReactionsForPage.total[REACTION_TYPE] || 0;
+  const currentForIp = currentReactionsForPage.current[REACTION_TYPE] || 0;
+
+  if (currentForIp >= MAX_ALLOWED_REACTIONS_PER_IP) {
     return {
       error: 'Max reactions reached',
       total: {
-        [REACTION_TYPE]: currentReactionsForPage.total[REACTION_TYPE],
+        [REACTION_TYPE]: currentTotal,
       },
       current: {
-        [REACTION_TYPE]: currentReactionsForPage.current[REACTION_TYPE],
+        [REACTION_TYPE]: currentForIp,
       },
     };
   }
 
   await incrementReaction({ pageId, increment, ipAddress });
 
-  // We could probably also refetch the latest data here, but this saves
-  // an extra call to the database
   return {
     total: {
-      [REACTION_TYPE]: currentReactionsForPage.total[REACTION_TYPE] + increment,
+      [REACTION_TYPE]: currentTotal + increment,
     },
     current: {
-      [REACTION_TYPE]:
-        currentReactionsForPage.current[REACTION_TYPE] + increment,
+      [REACTION_TYPE]: currentForIp + increment,
     },
   };
 }

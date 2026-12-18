@@ -17,5 +17,8 @@
   "exports": {
     ".": "./index.ts",
     "./types": "./types.ts"
+  },
+  "devDependencies": {
+    "@prisma/adapter-mariadb": "7.0.1"
   }
 }

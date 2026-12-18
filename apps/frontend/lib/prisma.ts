@@ -1,33 +1,23 @@
-import { PrismaPg } from '@prisma/adapter-pg';
-import { withAccelerate } from '@prisma/extension-accelerate';
-import { withOptimize } from '@prisma/extension-optimize';
 import { PrismaClient } from '@trylinky/prisma';
 import 'server-only';
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+
+function createAdapter() {
+  const url = new URL(process.env.DATABASE_URL || 'mysql://localhost:3306/linky');
+  return new PrismaMariaDb({
+    host: url.hostname,
+    port: Number(url.port || 3306),
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    database: url.pathname.replace(/^\//, ''),
+    connectionLimit: Number(process.env.DATABASE_POOL_SIZE || 5),
+  });
+}
+
 
 const prismaClientSingleton = () => {
-  if (!process.env.PRISMA_OPTIMIZE_API_KEY) {
-    return new PrismaClient({ adapter })
-      .$extends({
-        query: {
-          async $allOperations({ model, operation, args, query }) {
-            const before = Date.now();
-            const result = await query(args);
-            const after = Date.now();
-
-            console.log(`Query ${model}.${operation} took ${after - before}ms`);
-
-            return result;
-          },
-        },
-      })
-      .$extends(withAccelerate());
-  }
-
-  return new PrismaClient({ adapter })
-    .$extends(withOptimize({ apiKey: process.env.PRISMA_OPTIMIZE_API_KEY }))
-    .$extends(withAccelerate());
+  return new PrismaClient({ adapter: createAdapter() });
 };
 
 type PrismaClientSingleton = ReturnType<typeof prismaClientSingleton>;
@@ -40,4 +30,4 @@ const prisma = globalForPrisma.prisma ?? prismaClientSingleton();
 
 export default prisma;
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
+globalForPrisma.prisma = prisma;

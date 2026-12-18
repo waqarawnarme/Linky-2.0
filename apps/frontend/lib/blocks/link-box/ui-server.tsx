@@ -13,7 +13,7 @@ export const LinkBoxServerUI: FunctionComponent<{
       <div className="flex flex-row gap-4 items-center relative h-full w-full">
         {showPreview && (
           <img
-            src={`https://shots.lin.ky/take?url=${link}`}
+            src={`${process.env.NEXT_PUBLIC_API_URL}/link-preview?url=${encodeURIComponent(link || '')}`}
             className="w-full h-full object-cover"
             alt={`Preview of ${link}`}
           />

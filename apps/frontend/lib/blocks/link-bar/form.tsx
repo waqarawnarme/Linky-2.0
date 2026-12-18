@@ -53,13 +53,13 @@ export function EditForm({
 
                       const initialUploadedIcon = !values.links[
                         index
-                      ].icon.src.startsWith('https://cdn.lin.ky/default-data')
+                      ].icon.src.startsWith('/static/default-data')
                         ? values.links[index].icon.src
                         : undefined;
 
                       const initialTab = values.links[
                         index
-                      ].icon.src?.startsWith('https://cdn.lin.ky/default-data')
+                      ].icon.src?.startsWith('/static/default-data')
                         ? 'iconGallery'
                         : 'uploadCustom';
 

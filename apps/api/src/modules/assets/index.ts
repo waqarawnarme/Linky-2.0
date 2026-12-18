@@ -1,7 +1,10 @@
 'use strict';
 
 import { assetContexts } from '@/modules/assets/constants';
-import { uploadAsset } from '@/modules/assets/service';
+import { uploadAsset, uploadsDir } from '@/modules/assets/service';
+import { createReadStream } from 'fs';
+import { stat } from 'fs/promises';
+import path from 'path';
 import { isObjKey } from '@/modules/assets/utils';
 import { MultipartFile, MultipartValue } from '@fastify/multipart';
 import { FastifyInstance, FastifyReply } from 'fastify';
@@ -12,6 +15,43 @@ export default async function assetsRoutes(
   opts: any
 ) {
   fastify.post('/upload', postUploadAssetHandler);
+}
+
+const contentTypes: Record<string, string> = {
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+};
+
+/** Serves files saved by uploadAsset. Registered at /uploads/*. */
+export async function uploadsRoutes(fastify: FastifyInstance) {
+  fastify.get('/*', async (request, reply) => {
+    const key = (request.params as { '*': string })['*'] || '';
+    const filePath = path.resolve(uploadsDir, key);
+
+    if (!filePath.startsWith(uploadsDir + path.sep)) {
+      return reply.status(404).send({ error: 'Not found' });
+    }
+
+    try {
+      const info = await stat(filePath);
+      if (!info.isFile()) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+    } catch {
+      return reply.status(404).send({ error: 'Not found' });
+    }
+
+    reply.header(
+      'Content-Type',
+      contentTypes[path.extname(filePath).toLowerCase()] ||
+        'application/octet-stream'
+    );
+    reply.header('Cache-Control', 'public, max-age=31536000, immutable');
+    return reply.send(createReadStream(filePath));
+  });
 }
 
 async function postUploadAssetHandler(

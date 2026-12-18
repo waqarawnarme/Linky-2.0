@@ -106,28 +106,28 @@ export default function Hero() {
                   width={28}
                   height={28}
                   className="inline-block h-7 w-7 rounded-full ring-2 ring-[##ebc7e2]"
-                  src="https://cdn.lin.ky/block-4cc796c0-018b-46e7-af22-77e3ac421882/32b1a2eb-2a3f-4133-aee2-9b016bc38cc8"
+                  src="/static/landing/landing-5.webp"
                   alt=""
                 />
                 <Image
                   width={28}
                   height={28}
                   className="inline-block h-7 w-7 rounded-full ring-2 ring-[##ebc7e2]"
-                  src="https://cdn.lin.ky/666b7445-c171-4ad7-a21d-eb1954b7bd40/0885d7ec-9af4-4430-94f4-ad1a033c2704"
+                  src="/static/landing/landing-2.webp"
                   alt=""
                 />
                 <Image
                   width={28}
                   height={28}
                   className="inline-block h-7 w-7 rounded-full ring-2 ring-[##ebc7e2]"
-                  src="https://cdn.lin.ky/block-bda8e51a-9566-4fc0-88b8-0110937688b7/3155a632-e053-4c41-9d9e-a4092e98bcaf"
+                  src="/static/landing/landing-12.webp"
                   alt=""
                 />
                 <Image
                   width={28}
                   height={28}
                   className="inline-block h-7 w-7 rounded-full ring-2 ring-[##ebc7e2]"
-                  src="https://cdn.lin.ky/block-9077b37e-2c6c-4457-aa30-13f44f38ec15/76af84b5-0e47-41fc-852b-458020c75d71"
+                  src="/static/landing/landing-9.webp"
                   alt=""
                 />
               </div>

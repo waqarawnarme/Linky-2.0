@@ -17,7 +17,7 @@ export const testimonialsData: Testimonial[] = [
     author: 'Party by Pepper',
     linky: 'lin.ky/partybypepper',
     imageUrl:
-      'https://cdn.lin.ky/block-0e587ca1-9482-40e1-8cec-dae2db656279/c802807f-0488-4932-93ab-aa7a0541afea.webp',
+      '/static/landing/landing-3.webp',
   },
   {
     id: 2,
@@ -25,7 +25,7 @@ export const testimonialsData: Testimonial[] = [
     author: 'The Velvet Drone',
     linky: 'lin.ky/velvetdrone',
     imageUrl:
-      'https://cdn.lin.ky/block-e23b2867-4335-4d81-b0db-3c18eb8209d5/a93d2d6a-13ef-4938-89b7-e8e8ee1d6c40.webp',
+      '/static/landing/landing-13.webp',
   },
   {
     id: 6,
@@ -33,7 +33,7 @@ export const testimonialsData: Testimonial[] = [
     author: 'Dr. Strauss',
     linky: 'lin.ky/drstrauss',
     imageUrl:
-      'https://cdn.lin.ky/block-5e4c15dc-ecae-4bdb-9ab6-ea5e37aa1f14/9349ed51-7e6c-4660-8ffb-06e1c268e638.webp',
+      '/static/landing/landing-6.webp',
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ export const testimonialsData: Testimonial[] = [
     author: 'de LVCɅ',
     linky: 'lin.ky/delucax99',
     imageUrl:
-      'https://cdn.lin.ky/block-7c7149ca-6cc6-4975-be45-94af3eeb8c2f/f7b2b41b-eb7d-47c4-960a-5a21283a9aa4.webp',
+      '/static/landing/landing-8.webp',
   },
   {
     id: 5,
@@ -49,7 +49,7 @@ export const testimonialsData: Testimonial[] = [
     author: 'Joe',
     linky: 'lin.ky/bis',
     imageUrl:
-      'https://cdn.lin.ky/block-176dee6c-daa2-41a5-ac55-495b26c9a6a1/c78b393b-5aa0-4e59-a326-acaee522832d.webp',
+      '/static/landing/landing-4.webp',
   },
   {
     id: 3,
@@ -57,7 +57,7 @@ export const testimonialsData: Testimonial[] = [
     author: 'Floffah',
     linky: 'lin.ky/floffah',
     imageUrl:
-      'https://cdn.lin.ky/block-9b1c7ebf-d065-4e1c-ba5e-957b63f62851/77778929-5427-445b-b31f-1c666b29ab52.webp',
+      '/static/landing/landing-10.webp',
   },
   {
     id: 7,
@@ -65,7 +65,7 @@ export const testimonialsData: Testimonial[] = [
     author: 'Abhi',
     linky: 'lin.ky/abhithemodder',
     imageUrl:
-      'https://cdn.lin.ky/block-b522cb3a-00b4-41a4-85b9-4bb41d6b694f/6306d168-9be9-411e-a4db-f3c09d664e74.png',
+      '/static/landing/landing-11.webp',
   },
 ];
 

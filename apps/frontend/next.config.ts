@@ -1,7 +1,13 @@
 import { withSentryConfig } from '@sentry/nextjs';
 import type { NextConfig } from 'next';
+import path from 'path';
+
+const marketingUrl = process.env.NEXT_PUBLIC_MARKETING_URL;
 
 const nextConfig: NextConfig = {
+  // Self-contained server build for Node hosting (see deploy/start.js).
+  output: 'standalone',
+  outputFileTracingRoot: path.join(__dirname, '../../'),
   transpilePackages: ['@trylinky/ui', '@trylinky/common'],
   typescript: {
     // Skip type checking during production builds so deploys aren't blocked by
@@ -14,20 +20,25 @@ const nextConfig: NextConfig = {
     // on Vercel.
     ignoreDuringBuilds: true,
   },
-  rewrites: async () => [
+  rewrites: async () =>
+    // In production the deploy proxy sends /, /sitemap.xml and /i/* to the
+    // marketing app, so these rewrites only matter in local development.
+    marketingUrl
+      ? [
     {
       source: '/',
-      destination: `${process.env.NEXT_PUBLIC_MARKETING_URL}/i`,
+      destination: `${marketingUrl}/i`,
     },
     {
       source: '/sitemap.xml',
-      destination: `${process.env.NEXT_PUBLIC_MARKETING_URL}/i/sitemap.xml`,
+      destination: `${marketingUrl}/i/sitemap.xml`,
     },
     {
       source: '/i/:path*',
-      destination: `${process.env.NEXT_PUBLIC_MARKETING_URL}/i/:path*`,
+      destination: `${marketingUrl}/i/:path*`,
     },
-  ],
+        ]
+      : [],
   redirects: async () => [
     {
       source: '/pricing',
@@ -56,36 +67,19 @@ const nextConfig: NextConfig = {
     silenceDeprecations: ['legacy-js-api'],
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'cdn.dev.glow.as',
-        port: '',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn.glow.as',
-        port: '',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn.dev.lin.ky',
-        port: '',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn.lin.ky',
-        port: '',
-      },
-    ],
+    // Images are served as-is; there is no image CDN in the self-hosted setup.
+    unoptimized: true,
   },
 };
 
-export default withSentryConfig(nextConfig, {
-  org: 'hyperdusk',
-  project: 'glow',
-  silent: false,
-  sourcemaps: {
-    deleteSourcemapsAfterUpload: true,
-  },
-});
+// Sentry is optional: it only wraps the build when an auth token is configured.
+export default process.env.SENTRY_AUTH_TOKEN
+  ? withSentryConfig(nextConfig, {
+      org: process.env.SENTRY_ORG,
+      project: process.env.SENTRY_PROJECT,
+      silent: true,
+      sourcemaps: {
+        deleteSourcemapsAfterUpload: true,
+      },
+    })
+  : nextConfig;

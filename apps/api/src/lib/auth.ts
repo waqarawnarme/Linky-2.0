@@ -14,48 +14,67 @@ import { betterAuth, BetterAuthPlugin } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { admin, magicLink, organization } from 'better-auth/plugins';
 
+// Public URL that browsers use for auth routes. On a self-hosted install the
+// frontend proxies /api/auth/* to this API, so this is the site's own origin.
+const authBaseUrl = process.env.AUTH_BASE_URL || process.env.API_BASE_URL;
+
+// Set COOKIE_DOMAIN (for example .example.com) only when the API and the
+// frontend live on different subdomains. Leave it empty when the frontend
+// proxies the API, so cookies stay first-party on the site's own domain.
+const cookieDomain = process.env.COOKIE_DOMAIN;
+
+const socialProviders: Record<string, any> = {};
+
+if (process.env.AUTH_TWITTER_CLIENT_ID && process.env.AUTH_TWITTER_CLIENT_SECRET) {
+  socialProviders.twitter = {
+    clientId: process.env.AUTH_TWITTER_CLIENT_ID,
+    clientSecret: process.env.AUTH_TWITTER_CLIENT_SECRET,
+  };
+}
+
+if (process.env.AUTH_TIKTOK_CLIENT_KEY && process.env.AUTH_TIKTOK_CLIENT_SECRET) {
+  socialProviders.tiktok = {
+    clientKey: process.env.AUTH_TIKTOK_CLIENT_KEY,
+    clientSecret: process.env.AUTH_TIKTOK_CLIENT_SECRET,
+  };
+}
+
 export const auth = betterAuth({
-  baseUrl: process.env.API_BASE_URL,
+  baseURL: authBaseUrl,
+  secret: process.env.AUTH_SECRET || process.env.BETTER_AUTH_SECRET,
   rateLimit: {
     window: 10, // time window in seconds
     max: 100, // max requests in the window
   },
   trustedOrigins,
   database: prismaAdapter(prisma as PrismaClient, {
-    provider: 'postgresql',
+    provider: 'mysql',
   }),
-  socialProviders: {
-    // Google removed from this fork.
-    twitter: {
-      clientId: process.env.AUTH_TWITTER_CLIENT_ID as string,
-      clientSecret: process.env.AUTH_TWITTER_CLIENT_SECRET as string,
-      // redirectURI: `${process.env.API_BASE_URL}/api/auth/callback/twitter`,
-    },
-    tiktok: {
-      clientKey: process.env.AUTH_TIKTOK_CLIENT_KEY as string,
-      clientSecret: process.env.AUTH_TIKTOK_CLIENT_SECRET as string,
-      // redirectURI: `${process.env.API_BASE_URL}/api/auth/callback/tiktok`,
-    },
-  },
+  socialProviders,
   advanced: {
     database: {
       generateId: false, // Let the database generate UUIDs
     },
-    crossSubDomainCookies:
-      process.env.NODE_ENV === 'production'
-        ? {
-            enabled: true,
-            domain: '.lin.ky',
-          }
-        : {
-            enabled: false,
-          },
-    defaultCookieAttributes: {
-      secure: true,
-      httpOnly: true,
-      sameSite: 'none', // Allows CORS-based cookie sharing across subdomains
-      partitioned: true, // New browser standards will mandate this for foreign cookies
-    },
+    crossSubDomainCookies: cookieDomain
+      ? {
+          enabled: true,
+          domain: cookieDomain,
+        }
+      : {
+          enabled: false,
+        },
+    defaultCookieAttributes: cookieDomain
+      ? {
+          secure: true,
+          httpOnly: true,
+          sameSite: 'none', // Allows CORS-based cookie sharing across subdomains
+          partitioned: true,
+        }
+      : {
+          secure: process.env.NODE_ENV === 'production',
+          httpOnly: true,
+          sameSite: 'lax',
+        },
   },
   session: {
     cookieCache: {
@@ -64,7 +83,13 @@ export const auth = betterAuth({
     },
   },
   emailAndPassword: {
-    enabled: false,
+    // Lets people sign up with an email and password, so the app works
+    // without an email-sending service. Magic links still work when Resend
+    // is configured.
+    enabled: process.env.DISABLE_EMAIL_PASSWORD !== 'true',
+    autoSignIn: true,
+    requireEmailVerification: false,
+    minPasswordLength: 8,
   },
   databaseHooks: {
     user: {
@@ -72,12 +97,18 @@ export const auth = betterAuth({
         after: async (user) => {
           await handleUserCreated({ userId: user.id });
           await createUserInitialFlags(user.id);
-          if (user.email) {
-            await createContact(user.email);
-            await sendWelcomeEmail(user.email);
-            await sendWelcomeFollowUpEmail(user.email);
+
+          // Optional services: never let them block a sign-up.
+          try {
+            if (user.email) {
+              await createContact(user.email);
+              await sendWelcomeEmail(user.email);
+              await sendWelcomeFollowUpEmail(user.email);
+            }
+            await sendNewUserSlackMessage(user);
+          } catch (error) {
+            console.error('Post sign-up notifications failed', error);
           }
-          await sendNewUserSlackMessage(user);
         },
       },
     },
@@ -124,7 +155,7 @@ export const auth = betterAuth({
 
         const magicLinkUrl = new URL(
           `/api/auth/magic-link/verify?token=${token}&callbackURL=${callbackUrl.toString()}`,
-          process.env.API_BASE_URL as string
+          authBaseUrl as string
         );
 
         await sendMagicLinkEmail({ email, url: magicLinkUrl.toString() });

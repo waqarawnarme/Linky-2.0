@@ -5,7 +5,7 @@ export interface ImageBlockConfig {
 }
 
 export const imageBlockDefaults: ImageBlockConfig = {
-  src: 'https://cdn.lin.ky/default-data/image.png',
+  src: '/static/default-data/image.png',
 };
 
 export const ImageSchema = Yup.object().shape({
