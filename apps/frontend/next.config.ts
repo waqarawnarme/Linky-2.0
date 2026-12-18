@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   outputFileTracingRoot: path.join(__dirname, '../../'),
   transpilePackages: ['@trylinky/ui', '@trylinky/common'],
+  // Native SQLite driver: load it from node_modules at runtime, never bundle it.
+  serverExternalPackages: ['better-sqlite3', '@prisma/adapter-better-sqlite3'],
   typescript: {
     // Skip type checking during production builds so deploys aren't blocked by
     // strict-mode type errors that don't surface in dev. Type check still runs

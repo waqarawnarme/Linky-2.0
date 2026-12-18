@@ -13,6 +13,6 @@ await build({
   entryPoints: [`./src/index.ts`],
   inject: ['./cjs-shim.ts'],
   sourcemap: false,
-  external: ['sharp'],
+  external: ['sharp', 'better-sqlite3'],
   logLevel: 'warning',
 });

@@ -1,16 +1,9 @@
 import { defaultThemeSeeds } from '../../../apps/frontend/lib/theme';
 import { PrismaClient } from '../src/generated/client';
-import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 
-const dbUrl = new URL(process.env.DATABASE_URL as string);
 const prisma = new PrismaClient({
-  adapter: new PrismaMariaDb({
-    host: dbUrl.hostname,
-    port: Number(dbUrl.port || 3306),
-    user: decodeURIComponent(dbUrl.username),
-    password: decodeURIComponent(dbUrl.password),
-    database: dbUrl.pathname.slice(1),
-  }),
+  adapter: new PrismaBetterSqlite3({ url: process.env.DATABASE_URL as string }),
 });
 
 async function main() {

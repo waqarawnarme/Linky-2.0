@@ -19,6 +19,6 @@
     "./types": "./types.ts"
   },
   "devDependencies": {
-    "@prisma/adapter-mariadb": "7.0.1"
+    "@prisma/adapter-better-sqlite3": "7.0.1"
   }
 }

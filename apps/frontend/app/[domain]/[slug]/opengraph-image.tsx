@@ -13,8 +13,12 @@ export const size = {
 export const contentType = 'image/png';
 
 export default async function Image({ params }: { params: { slug: string } }) {
+  // On self-hosted installs start.js sets FRONTEND_INTERNAL_URL so the image
+  // is built without a round trip through the public domain.
+  const base =
+    process.env.FRONTEND_INTERNAL_URL || process.env.NEXT_PUBLIC_APP_URL;
   const { data, error } = await fetch(
-    `${process.env.NEXT_PUBLIC_APP_URL}/api/pages/${params.slug}/opengraph-image`
+    `${base}/api/pages/${params.slug}/opengraph-image`
   ).then((res) => res.json());
 
   if (!data || error) {
@@ -25,9 +29,13 @@ export default async function Image({ params }: { params: { slug: string } }) {
     theme,
     headerTitle,
     headerDescription,
-    avatarSrc,
+    avatarSrc: rawAvatarSrc,
     verifiedPageTitle,
   } = data;
+  const avatarSrc =
+    rawAvatarSrc && rawAvatarSrc.startsWith('/')
+      ? `${base}${rawAvatarSrc}`
+      : rawAvatarSrc;
 
   // Font
   const saansHeavy = fetch(
