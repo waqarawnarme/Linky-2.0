@@ -1,4 +1,8 @@
+import { EditForm as ContactCardForm } from './contact-card/form';
 import { EditForm as ContentEditForm } from './content/form';
+import { EditForm as CountdownForm } from './countdown/form';
+import { EditForm as EmbedForm } from './embed/form';
+import { EditForm as FaqForm } from './faq/form';
 import { EditForm as GithubCommitsThisMonthForm } from './github-commits-this-month/form';
 import { EditForm as HeaderForm } from './header/form';
 import { EditForm as ImageForm } from './image/form';
@@ -14,6 +18,7 @@ import { EditForm as StackForm } from './stack/form';
 import { EditForm as ThreadsFollowerCountForm } from './threads-follower-count/form';
 import { EditForm as TikTokFollowerCountForm } from './tiktok-follower-count/form';
 import { EditForm as TikTokLatestPostForm } from './tiktok-latest-post/form';
+import { EditForm as TipJarForm } from './tip-jar/form';
 import { EditForm as WaitlistEmailForm } from './waitlist-email/form';
 import { EditForm as YouTubeForm } from './youtube/form';
 import { Blocks } from '@trylinky/blocks';
@@ -38,4 +43,9 @@ export const editForms: Record<Blocks, JSXElementConstructor<any>> = {
   'tiktok-follower-count': TikTokFollowerCountForm,
   'tiktok-latest-post': TikTokLatestPostForm,
   reactions: ReactionForm,
+  embed: EmbedForm,
+  'tip-jar': TipJarForm,
+  countdown: CountdownForm,
+  faq: FaqForm,
+  'contact-card': ContactCardForm,
 };

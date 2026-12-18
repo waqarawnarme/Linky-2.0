@@ -1,3 +1,7 @@
+import { ContactCard } from './contact-card/ui';
+import { Countdown } from './countdown/ui';
+import { Embed } from './embed/ui';
+import { Faq } from './faq/ui';
 import { GitHubCommitsThisMonth } from './github-commits-this-month/ui-client';
 import { Image } from './image/ui';
 import { InstagramLatestPost } from './instagram-latest-post/ui-client';
@@ -6,6 +10,7 @@ import { LinkBox } from './link-box/ui-client';
 import { Map } from './map/ui';
 import { SpotifyEmbed } from './spotify-embed/ui-client';
 import { SpotifyPlayingNow } from './spotify-playing-now/ui-client';
+import { TipJar } from './tip-jar/ui';
 import { WaitlistEmail } from './waitlist-email/ui';
 import { Content } from '@/lib/blocks/content/ui';
 import { Header } from '@/lib/blocks/header/ui-client';
@@ -96,5 +101,15 @@ export function renderBlock(block: any, pageId: string, isEditMode: boolean) {
       return <TikTokLatestPost {...sharedProps} />;
     case 'reactions':
       return <Reactions {...sharedProps} />;
+    case 'embed':
+      return <Embed {...sharedProps} />;
+    case 'tip-jar':
+      return <TipJar {...sharedProps} />;
+    case 'countdown':
+      return <Countdown {...sharedProps} />;
+    case 'faq':
+      return <Faq {...sharedProps} />;
+    case 'contact-card':
+      return <ContactCard {...sharedProps} />;
   }
 }

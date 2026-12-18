@@ -1,5 +1,9 @@
 import dragIcon from '@/app/assets/ui/drag.svg';
+import blockContactCardIcon from '@/app/assets/ui/type-contact-card.svg';
 import blockContentIcon from '@/app/assets/ui/type-content.svg';
+import blockCountdownIcon from '@/app/assets/ui/type-countdown.svg';
+import blockEmbedIcon from '@/app/assets/ui/type-embed.svg';
+import blockFaqIcon from '@/app/assets/ui/type-faq.svg';
 import blockGithubCommitsThisMonthIcon from '@/app/assets/ui/type-github-commits-this-month.svg';
 import blockHeaderIcon from '@/app/assets/ui/type-header.svg';
 import blockImageIcon from '@/app/assets/ui/type-image.svg';
@@ -12,6 +16,7 @@ import blockSpotifyPlayingNowIcon from '@/app/assets/ui/type-spotify-playing-now
 import blockStackIcon from '@/app/assets/ui/type-stack.svg';
 import blockThreadsFollowerCountIcon from '@/app/assets/ui/type-threads-follower-count.svg';
 import blockTiktokIcon from '@/app/assets/ui/type-tiktok.svg';
+import blockTipJarIcon from '@/app/assets/ui/type-tip-jar.svg';
 import blockWaitlistEmailIcon from '@/app/assets/ui/type-waitlist-email.svg';
 import blockYoutubeIcon from '@/app/assets/ui/type-youtube.svg';
 import { useEditModeContext } from '@/app/contexts/Edit';
@@ -191,6 +196,52 @@ export const config: Record<
     drag: {
       w: 4,
       h: 4,
+    },
+  },
+  embed: {
+    title: 'Embed',
+    label:
+      'TikTok, Vimeo, SoundCloud, Apple Music, Twitch, Loom or a booking page',
+    icon: blockEmbedIcon,
+    drag: {
+      w: 12,
+      h: 8,
+    },
+  },
+  'tip-jar': {
+    title: 'Tip Jar',
+    label: 'Let visitors support you on Ko-fi, PayPal, Patreon and more',
+    icon: blockTipJarIcon,
+    drag: {
+      w: 12,
+      h: 5,
+    },
+  },
+  countdown: {
+    title: 'Countdown',
+    label: 'Count down to a launch, drop or event',
+    icon: blockCountdownIcon,
+    drag: {
+      w: 12,
+      h: 4,
+    },
+  },
+  faq: {
+    title: 'FAQ',
+    label: 'Questions and answers that open on tap',
+    icon: blockFaqIcon,
+    drag: {
+      w: 12,
+      h: 8,
+    },
+  },
+  'contact-card': {
+    title: 'Contact Card',
+    label: 'A button that saves your details to a phone',
+    icon: blockContactCardIcon,
+    drag: {
+      w: 12,
+      h: 3,
     },
   },
 };

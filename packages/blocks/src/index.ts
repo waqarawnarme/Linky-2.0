@@ -16,6 +16,11 @@ export * from './blocks/youtube/config';
 export * from './blocks/instagram-latest-post/config';
 export * from './blocks/instagram-follower-count/config';
 export * from './blocks/stack/config';
+export * from './blocks/embed/config';
+export * from './blocks/tip-jar/config';
+export * from './blocks/countdown/config';
+export * from './blocks/faq/config';
+export * from './blocks/contact-card/config';
 
 export { blocks } from './blocks/config';
 

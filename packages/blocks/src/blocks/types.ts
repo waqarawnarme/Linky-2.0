@@ -16,4 +16,9 @@ export type Blocks =
   | 'threads-follower-count'
   | 'tiktok-follower-count'
   | 'tiktok-latest-post'
-  | 'reactions';
+  | 'reactions'
+  | 'embed'
+  | 'tip-jar'
+  | 'countdown'
+  | 'faq'
+  | 'contact-card';
