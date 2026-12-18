@@ -8,7 +8,8 @@ const Database = require('better-sqlite3');
 
 function dbPath(url = process.env.DATABASE_URL) {
   if (!url) throw new Error('DATABASE_URL is not set');
-  if (!url.startsWith('file:')) throw new Error('DATABASE_URL must start with file:');
+  if (!url.startsWith('file:'))
+    throw new Error('DATABASE_URL must start with file:');
   return url.slice('file:'.length);
 }
 
@@ -28,13 +29,21 @@ function migrate({ log = console.log } = {}) {
       'CREATE TABLE IF NOT EXISTS "_linky_migrations" ("name" TEXT NOT NULL PRIMARY KEY, "appliedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)'
     );
     const applied = new Set(
-      db.prepare('SELECT "name" FROM "_linky_migrations"').all().map((r) => r.name)
+      db
+        .prepare('SELECT "name" FROM "_linky_migrations"')
+        .all()
+        .map((r) => r.name)
     );
-    const record = db.prepare('INSERT INTO "_linky_migrations" ("name") VALUES (?)');
+    const record = db.prepare(
+      'INSERT INTO "_linky_migrations" ("name") VALUES (?)'
+    );
     let count = 0;
     for (const name of names) {
       if (applied.has(name)) continue;
-      const sql = fs.readFileSync(path.join(dir, name, 'migration.sql'), 'utf8');
+      const sql = fs.readFileSync(
+        path.join(dir, name, 'migration.sql'),
+        'utf8'
+      );
       log(`[migrate] applying ${name}`);
       db.transaction(() => {
         db.exec(sql);
@@ -62,7 +71,11 @@ async function backup({ keep = 7, log = console.log } = {}) {
   } finally {
     db.close();
   }
-  const old = fs.readdirSync(dir).filter((n) => n.endsWith('.db')).sort().slice(0, -keep);
+  const old = fs
+    .readdirSync(dir)
+    .filter((n) => n.endsWith('.db'))
+    .sort()
+    .slice(0, -keep);
   for (const n of old) fs.unlinkSync(path.join(dir, n));
   log(`[backup] saved ${path.basename(target)}`);
 }
