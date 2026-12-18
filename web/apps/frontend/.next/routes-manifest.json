@@ -1,0 +1,124 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/i/pricing",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pricing(?:/)?$"
+    },
+    {
+      "source": "/i/learn/what-is-glow",
+      "destination": "/i/learn/what-is-linky",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/i/learn/what-is-glow(?:/)?$"
+    },
+    {
+      "source": "/i/learn/is-glow-free",
+      "destination": "/i/learn/is-linky-free",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/i/learn/is-glow-free(?:/)?$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/pages/[pageSlug]/opengraph-image",
+      "regex": "^/api/pages/([^/]+?)/opengraph\\-image(?:/)?$",
+      "routeKeys": {
+        "nxtPpageSlug": "nxtPpageSlug"
+      },
+      "namedRegex": "^/api/pages/(?<nxtPpageSlug>[^/]+?)/opengraph\\-image(?:/)?$"
+    },
+    {
+      "page": "/invite/[inviteId]",
+      "regex": "^/invite/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPinviteId": "nxtPinviteId"
+      },
+      "namedRegex": "^/invite/(?<nxtPinviteId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[domain]/[slug]",
+      "regex": "^/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPdomain": "nxtPdomain",
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/(?<nxtPdomain>[^/]+?)/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[domain]/[slug]/opengraph-image",
+      "regex": "^/([^/]+?)/([^/]+?)/opengraph\\-image(?:/)?$",
+      "routeKeys": {
+        "nxtPdomain": "nxtPdomain",
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/(?<nxtPdomain>[^/]+?)/(?<nxtPslug>[^/]+?)/opengraph\\-image(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/edit",
+      "regex": "^/edit(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/edit(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/new",
+      "regex": "^/new(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/new(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

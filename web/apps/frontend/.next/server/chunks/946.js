@@ -1,0 +1,1 @@
+"use strict";exports.id=946,exports.ids=[946],exports.modules={39946:(a,b,c)=>{c.r(b);var d=c(99794);let e=process.env.NEXT_PUBLIC_SENTRY_DSN;e&&d.init({dsn:e,tracesSampleRate:1})}};

@@ -1,0 +1,84 @@
+{
+  "version": 3,
+  "middleware": {
+    "/": {
+      "files": [
+        "server/edge-instrumentation.js",
+        "server/edge-runtime-webpack.js",
+        "server/middleware.js"
+      ],
+      "name": "middleware",
+      "page": "/",
+      "matchers": [
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?(?:\\/((?!api\\/|_api\\/|_next\\/|i\\/|_static\\/|static\\/|_vercel|edit|invite|new|new-api|assets|[\\w-]+\\.\\w+).*))(\\.json)?[\\/#\\?]?$",
+          "originalSource": "/((?!api/|_api/|_next/|i/|_static/|static/|_vercel|edit|invite|new|new-api|assets|[\\w-]+\\.\\w+).*)"
+        }
+      ],
+      "wasm": [],
+      "assets": [],
+      "env": {
+        "__NEXT_BUILD_ID": "KJYdgOSQEXNqqJ1cG-sWA",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "ITI2+ylNf5oLchdem5pBmr2T6aCpJeoZ76f07YjAcKg=",
+        "__NEXT_PREVIEW_MODE_ID": "8a1835f08b83b7001380a4213daceecb",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "6b8f8c1a4561f681e5b1c270567e37d53e4bfd26449d6201ec3566c9e4349bba",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "6d0688cbe8f5d93b23c118916a78778695743802a25db125f3b90ae3b784f8fa"
+      }
+    }
+  },
+  "functions": {
+    "/[domain]/[slug]/opengraph-image/route": {
+      "files": [
+        "server/middleware-build-manifest.js",
+        "server/middleware-react-loadable-manifest.js",
+        "server/next-font-manifest.js",
+        "server/interception-route-rewrite-manifest.js",
+        "server/edge-instrumentation.js",
+        "server/edge-runtime-webpack.js",
+        "server/app/[domain]/[slug]/opengraph-image/route.js"
+      ],
+      "name": "app/[domain]/[slug]/opengraph-image/route",
+      "page": "/[domain]/[slug]/opengraph-image/route",
+      "matchers": [
+        {
+          "regexp": "^/(?<domain>[^/]+?)/(?<slug>[^/]+?)/opengraph\\-image$",
+          "originalSource": "/[domain]/[slug]/opengraph-image"
+        }
+      ],
+      "wasm": [
+        {
+          "name": "wasm_77d9faebf7af9e421806970ce10a58e9d83116d7",
+          "filePath": "server/edge-chunks/wasm_77d9faebf7af9e421806970ce10a58e9d83116d7.wasm"
+        },
+        {
+          "name": "wasm_ef4866ecae192fd87727067cf2c0c0cf9fb8b020",
+          "filePath": "server/edge-chunks/wasm_ef4866ecae192fd87727067cf2c0c0cf9fb8b020.wasm"
+        }
+      ],
+      "assets": [
+        {
+          "name": "SaansHeavy.927c2a71cbd3f4a1.ttf",
+          "filePath": "server/edge-chunks/asset_SaansHeavy.927c2a71cbd3f4a1.ttf"
+        },
+        {
+          "name": "SaansRegular.b08e8c4258253226.ttf",
+          "filePath": "server/edge-chunks/asset_SaansRegular.b08e8c4258253226.ttf"
+        },
+        {
+          "name": "noto-sans-v27-latin-regular.5dda3fca77107598.ttf",
+          "filePath": "server/edge-chunks/asset_noto-sans-v27-latin-regular.5dda3fca77107598.ttf"
+        }
+      ],
+      "env": {
+        "__NEXT_BUILD_ID": "KJYdgOSQEXNqqJ1cG-sWA",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "ITI2+ylNf5oLchdem5pBmr2T6aCpJeoZ76f07YjAcKg=",
+        "__NEXT_PREVIEW_MODE_ID": "8a1835f08b83b7001380a4213daceecb",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "6b8f8c1a4561f681e5b1c270567e37d53e4bfd26449d6201ec3566c9e4349bba",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "6d0688cbe8f5d93b23c118916a78778695743802a25db125f3b90ae3b784f8fa"
+      }
+    }
+  },
+  "sortedMiddleware": [
+    "/"
+  ]
+}

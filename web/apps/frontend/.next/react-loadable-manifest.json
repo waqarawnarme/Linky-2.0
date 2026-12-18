@@ -1,0 +1,16 @@
+{
+  "app/[domain]/[slug]/grid.tsx -> @/app/components/EditWrapper": {
+    "id": 77745,
+    "files": [
+      "static/chunks/745.49dd1168c662ccb7.js"
+    ]
+  },
+  "lib/blocks/map/ui.tsx -> ./ui-client": {
+    "id": 16829,
+    "files": [
+      "static/css/182c4c7108f4b506.css",
+      "static/chunks/fc6504fa.6ac2dec919848940.js",
+      "static/chunks/829.6c860f319f2e1ac9.js"
+    ]
+  }
+}

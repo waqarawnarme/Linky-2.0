@@ -1,0 +1,266 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/app/_not-found/page-578882350a2f7f26.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/css/dfffec8fbf7d8f7e.css",
+      "static/css/17e31abbb610cb3d.css",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/426-9e18fb5d0f54af7d.js",
+      "static/chunks/697-7f3ed9ce68153bcc.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/layout-ef27bb6c677fe159.js"
+    ],
+    "/sitemap.xml/route": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/app/sitemap.xml/route-e824a13fd4ffeebe.js"
+    ],
+    "/auth/error/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/426-9e18fb5d0f54af7d.js",
+      "static/chunks/app/auth/error/page-0bde4d32e4adf486.js"
+    ],
+    "/auth/verify/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/159-5e2d8b827943f5d7.js",
+      "static/chunks/app/auth/verify/page-a00ae52ed4aaae0c.js"
+    ],
+    "/auth/signup/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/159-5e2d8b827943f5d7.js",
+      "static/chunks/192-b8f9b6e9ec1e3069.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/auth/signup/page-e336efd5b7fd5ad4.js"
+    ],
+    "/edit/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/426-9e18fb5d0f54af7d.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/edit/page-9b98f517cbe450aa.js"
+    ],
+    "/integration-callback/[integrationId]/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/app/integration-callback/[integrationId]/page-ed2a7e9cccb0b24f.js"
+    ],
+    "/privacy/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/app/privacy/page-e824a13fd4ffeebe.js"
+    ],
+    "/terms/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/app/terms/page-e824a13fd4ffeebe.js"
+    ],
+    "/tiktok/[orchestrationId]/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/426-9e18fb5d0f54af7d.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/tiktok/[orchestrationId]/page-2b682fb05cc71e56.js"
+    ],
+    "/learn/(learnPosts)/how-to-add-link-in-bio-to-instagram/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/how-to-add-link-in-bio-to-instagram/page-94317848dc3079e9.js"
+    ],
+    "/explore/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/426-9e18fb5d0f54af7d.js",
+      "static/chunks/159-5e2d8b827943f5d7.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/explore/page-328c54621bdb9bda.js"
+    ],
+    "/learn/(learnPosts)/can-i-use-my-own-domain/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/can-i-use-my-own-domain/page-94317848dc3079e9.js"
+    ],
+    "/learn/(learnPosts)/how-to-add-link-in-bio-to-tiktok/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/how-to-add-link-in-bio-to-tiktok/page-94317848dc3079e9.js"
+    ],
+    "/learn/(learnPosts)/how-to-change-link-in-bio-on-instagram/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/how-to-change-link-in-bio-on-instagram/page-94317848dc3079e9.js"
+    ],
+    "/learn/(learnPosts)/how-to-put-venmo-link-in-bio/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/how-to-put-venmo-link-in-bio/page-94317848dc3079e9.js"
+    ],
+    "/learn/(learnPosts)/how-to-add-link-in-bio-to-youtube/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/how-to-add-link-in-bio-to-youtube/page-94317848dc3079e9.js"
+    ],
+    "/learn/(learnPosts)/what-is-a-link-in-bio/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/what-is-a-link-in-bio/page-94317848dc3079e9.js"
+    ],
+    "/learn/(learnPosts)/is-linky-free/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/is-linky-free/page-94317848dc3079e9.js"
+    ],
+    "/learn/(learnPosts)/what-is-linky/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/what-is-linky/page-94317848dc3079e9.js"
+    ],
+    "/learn/(learnPosts)/what-to-say-instead-of-link-in-bio/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/(learnPosts)/what-to-say-instead-of-link-in-bio/page-94317848dc3079e9.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/css/a680e22b9ed8490f.css",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/426-9e18fb5d0f54af7d.js",
+      "static/chunks/159-5e2d8b827943f5d7.js",
+      "static/chunks/192-b8f9b6e9ec1e3069.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/596-ad1cbd909ee37c44.js",
+      "static/chunks/app/page-598cac6383ce2cfe.js"
+    ],
+    "/learn/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/426-9e18fb5d0f54af7d.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/learn/page-2b682fb05cc71e56.js"
+    ],
+    "/pricing/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/css/a680e22b9ed8490f.css",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/426-9e18fb5d0f54af7d.js",
+      "static/chunks/159-5e2d8b827943f5d7.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/596-ad1cbd909ee37c44.js",
+      "static/chunks/app/pricing/page-220fae8a4f323435.js"
+    ],
+    "/tiktok/page": [
+      "static/chunks/webpack-8ca629844200c168.js",
+      "static/chunks/73fbaff6-648eb12f0281b168.js",
+      "static/chunks/676-12e3b828e9f70db6.js",
+      "static/chunks/main-app-adf898b6e3e3d18d.js",
+      "static/chunks/e637b8c3-cc2d4a1907d379be.js",
+      "static/chunks/948-ef3477f59cfa1a54.js",
+      "static/chunks/159-5e2d8b827943f5d7.js",
+      "static/chunks/573-22ed485e5727745b.js",
+      "static/chunks/app/tiktok/page-d12f8988a3bb3206.js"
+    ]
+  }
+}

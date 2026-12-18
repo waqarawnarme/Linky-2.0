@@ -1,0 +1,204 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "/i",
+  "redirects": [
+    {
+      "source": "/i/",
+      "destination": "/i",
+      "basePath": false,
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^/i/$"
+    },
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/integration-callback/[integrationId]",
+      "regex": "^/integration\\-callback/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPintegrationId": "nxtPintegrationId"
+      },
+      "namedRegex": "^/integration\\-callback/(?<nxtPintegrationId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/tiktok/[orchestrationId]",
+      "regex": "^/tiktok/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPorchestrationId": "nxtPorchestrationId"
+      },
+      "namedRegex": "^/tiktok/(?<nxtPorchestrationId>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/auth/error",
+      "regex": "^/auth/error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/auth/error(?:/)?$"
+    },
+    {
+      "page": "/auth/signup",
+      "regex": "^/auth/signup(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/auth/signup(?:/)?$"
+    },
+    {
+      "page": "/auth/verify",
+      "regex": "^/auth/verify(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/auth/verify(?:/)?$"
+    },
+    {
+      "page": "/edit",
+      "regex": "^/edit(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/edit(?:/)?$"
+    },
+    {
+      "page": "/explore",
+      "regex": "^/explore(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/explore(?:/)?$"
+    },
+    {
+      "page": "/learn",
+      "regex": "^/learn(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn(?:/)?$"
+    },
+    {
+      "page": "/learn/can-i-use-my-own-domain",
+      "regex": "^/learn/can\\-i\\-use\\-my\\-own\\-domain(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/can\\-i\\-use\\-my\\-own\\-domain(?:/)?$"
+    },
+    {
+      "page": "/learn/how-to-add-link-in-bio-to-instagram",
+      "regex": "^/learn/how\\-to\\-add\\-link\\-in\\-bio\\-to\\-instagram(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/how\\-to\\-add\\-link\\-in\\-bio\\-to\\-instagram(?:/)?$"
+    },
+    {
+      "page": "/learn/how-to-add-link-in-bio-to-tiktok",
+      "regex": "^/learn/how\\-to\\-add\\-link\\-in\\-bio\\-to\\-tiktok(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/how\\-to\\-add\\-link\\-in\\-bio\\-to\\-tiktok(?:/)?$"
+    },
+    {
+      "page": "/learn/how-to-add-link-in-bio-to-youtube",
+      "regex": "^/learn/how\\-to\\-add\\-link\\-in\\-bio\\-to\\-youtube(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/how\\-to\\-add\\-link\\-in\\-bio\\-to\\-youtube(?:/)?$"
+    },
+    {
+      "page": "/learn/how-to-change-link-in-bio-on-instagram",
+      "regex": "^/learn/how\\-to\\-change\\-link\\-in\\-bio\\-on\\-instagram(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/how\\-to\\-change\\-link\\-in\\-bio\\-on\\-instagram(?:/)?$"
+    },
+    {
+      "page": "/learn/how-to-put-venmo-link-in-bio",
+      "regex": "^/learn/how\\-to\\-put\\-venmo\\-link\\-in\\-bio(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/how\\-to\\-put\\-venmo\\-link\\-in\\-bio(?:/)?$"
+    },
+    {
+      "page": "/learn/is-linky-free",
+      "regex": "^/learn/is\\-linky\\-free(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/is\\-linky\\-free(?:/)?$"
+    },
+    {
+      "page": "/learn/what-is-a-link-in-bio",
+      "regex": "^/learn/what\\-is\\-a\\-link\\-in\\-bio(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/what\\-is\\-a\\-link\\-in\\-bio(?:/)?$"
+    },
+    {
+      "page": "/learn/what-is-linky",
+      "regex": "^/learn/what\\-is\\-linky(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/what\\-is\\-linky(?:/)?$"
+    },
+    {
+      "page": "/learn/what-to-say-instead-of-link-in-bio",
+      "regex": "^/learn/what\\-to\\-say\\-instead\\-of\\-link\\-in\\-bio(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn/what\\-to\\-say\\-instead\\-of\\-link\\-in\\-bio(?:/)?$"
+    },
+    {
+      "page": "/pricing",
+      "regex": "^/pricing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pricing(?:/)?$"
+    },
+    {
+      "page": "/privacy",
+      "regex": "^/privacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/privacy(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/terms",
+      "regex": "^/terms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/terms(?:/)?$"
+    },
+    {
+      "page": "/tiktok",
+      "regex": "^/tiktok(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tiktok(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

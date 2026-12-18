@@ -1,0 +1,13 @@
+{
+  "/api/pages/[pageSlug]/opengraph-image/route": "app/api/pages/[pageSlug]/opengraph-image/route.js",
+  "/api/user/location/route": "app/api/user/location/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/edit/route": "app/edit/route.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/api/test-user-private-login/page": "app/api/test-user-private-login/page.js",
+  "/new/page": "app/new/page.js",
+  "/invite/[inviteId]/page": "app/invite/[inviteId]/page.js",
+  "/[domain]/[slug]/page": "app/[domain]/[slug]/page.js",
+  "/[domain]/[slug]/opengraph-image/route": "app/[domain]/[slug]/opengraph-image/route.js"
+}
