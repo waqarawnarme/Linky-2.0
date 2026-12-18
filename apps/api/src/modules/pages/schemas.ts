@@ -147,6 +147,10 @@ export const getPageSettingsSchema = {
         verifiedAt: {
           type: 'string',
         },
+        googleAnalyticsId: { type: ['string', 'null'] },
+        metaPixelId: { type: ['string', 'null'] },
+        tiktokPixelId: { type: ['string', 'null'] },
+        contentWarning: { type: 'boolean' },
       },
     },
   },

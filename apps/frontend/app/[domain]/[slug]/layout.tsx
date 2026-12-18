@@ -1,4 +1,6 @@
+import { ContentWarningGate } from '@/app/[domain]/[slug]/content-warning-gate';
 import { RenderPageTheme } from '@/app/[domain]/[slug]/render-page-theme';
+import { TrackingScripts } from '@/app/[domain]/[slug]/tracking-scripts';
 import { LinkyProviders } from '@/app/components/LinkyProviders';
 import { ShareButton } from '@/app/components/ShareButton';
 import { UserOnboardingDialog } from '@/app/components/UserOnboardingDialog';
@@ -8,6 +10,7 @@ import {
   getPageBlocks,
   getPageIdBySlugOrDomain,
   getPageLayout,
+  getPageLoadData,
   getPageSettings,
   getPageTheme,
 } from '@/app/lib/actions/page-actions';
@@ -61,11 +64,12 @@ export default async function PageLayout(props: {
     : [null, null, null];
 
   // Batch fetch core page data
-  const [{ blocks, currentUserIsOwner }, pageLayout, pageTheme] =
+  const [{ blocks, currentUserIsOwner }, pageLayout, pageTheme, pageLoad] =
     await Promise.all([
       getPageBlocks(page.id),
       getPageLayout(page.id),
       getPageTheme(page.id),
+      getPageLoadData(page.id).catch(() => null),
     ]);
 
   const initialData: Record<string, any> = {
@@ -138,6 +142,18 @@ export default async function PageLayout(props: {
       )}
 
       <RenderPageTheme pageId={page.id} />
+
+      {!currentUserIsOwner && pageLoad?.contentWarning && (
+        <ContentWarningGate pageId={page.id} />
+      )}
+
+      {!currentUserIsOwner && (
+        <TrackingScripts
+          googleAnalyticsId={pageLoad?.googleAnalyticsId}
+          metaPixelId={pageLoad?.metaPixelId}
+          tiktokPixelId={pageLoad?.tiktokPixelId}
+        />
+      )}
 
       {session?.data?.user && (
         <>
