@@ -14,6 +14,10 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
+    },
+    "./tracking": {
+      "types": "./src/tracking/index.ts",
+      "default": "./src/tracking/index.ts"
     }
   }
 }
