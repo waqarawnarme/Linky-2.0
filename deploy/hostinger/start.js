@@ -79,7 +79,38 @@ function shutdown() {
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
 
-function proxy(req, res, port, targetPath, { isNext = false } = {}) {
+// The host may start this app on the first request after a quiet spell, so
+// requests can arrive before the internal servers listen. Hold them until the
+// target port accepts connections (up to 60 s) instead of failing.
+const readyPorts = new Set();
+function canConnect(port) {
+  return new Promise((resolve) => {
+    const s = net.connect({ host: HOST, port }, () => {
+      s.destroy();
+      resolve(true);
+    });
+    s.on('error', () => resolve(false));
+  });
+}
+async function waitForPort(port, timeoutMs = 60000) {
+  if (readyPorts.has(port)) return true;
+  const until = Date.now() + timeoutMs;
+  while (Date.now() < until) {
+    if (await canConnect(port)) {
+      readyPorts.add(port);
+      return true;
+    }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  return false;
+}
+
+function proxy(req, res, port, targetPath, opts) {
+  req.pause();
+  waitForPort(port).then(() => forward(req, res, port, targetPath, opts));
+}
+
+function forward(req, res, port, targetPath, { isNext = false } = {}) {
   const headers = { ...req.headers };
   headers['x-forwarded-host'] = headers['x-forwarded-host'] || req.headers.host;
   if (isNext) {
@@ -97,6 +128,7 @@ function proxy(req, res, port, targetPath, { isNext = false } = {}) {
     }
   );
   upstream.on('error', (err) => {
+    readyPorts.delete(port);
     if (!res.headersSent) {
       res.writeHead(502, { 'content-type': 'text/plain' });
     }
@@ -104,6 +136,7 @@ function proxy(req, res, port, targetPath, { isNext = false } = {}) {
     console.error('[proxy]', targetPath, err.message);
   });
   req.pipe(upstream);
+  req.resume();
 }
 
 async function main() {
